@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Attosecond Science - 1: Faster Than Light Can Blink — Photonization</title>
+<meta name="description" content="Attosecond Science - 1 (Faster Than Light Can Blink): seven physics research stories from the first ruby laser (1960) through the 2018 and 2023 Nobel Prizes in Physics.">
+<link rel="icon" type="image/png" href="../assets/photonization_icon.png">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: long-scroll series hub. A wavelength ruler (ruby 694 nm down to XUV) opens the page,
+   a year timeline follows, then one section per episode: facts left, simulation plates right, script folded below. */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --fg: #16182c;
+  --muted: #585d78;
+  --line: #dde0ee;
+  --accent: #4a39c2;      /* XUV violet */
+  --ruby: #b3302c;        /* ruby laser, 694 nm */
+  --accent-soft: #ecebfb;
+  --plate: #ffffff;       /* figures are rendered on white */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.2rem;
+  --step-2: 1.6rem;
+  --step-3: 2.2rem;
+  --step-4: clamp(2.4rem, 6vw, 4.2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1121; --surface: #171a2f; --fg: #e8e9f6; --muted: #a0a5c4; --line: #2a2e4b;
+    --accent: #a99cff; --ruby: #ff7b70; --accent-soft: #221f45; --plate: #f4f5fa;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1121; --surface: #171a2f; --fg: #e8e9f6; --muted: #a0a5c4; --line: #2a2e4b;
+  --accent: #a99cff; --ruby: #ff7b70; --accent-soft: #221f45; --plate: #f4f5fa;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.label { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- hero ---------- */
+.hero { padding-block: 3.5rem 2.5rem; display: grid; gap: 1.5rem; }
+.hero .eyebrow { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ruby); letter-spacing: 0.06em; text-transform: uppercase; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.02em; max-width: 16ch; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 62ch; margin: 0; }
+.hero .lede strong { color: var(--fg); font-weight: 600; }
+
+.ruler { margin-top: 0.5rem; }
+.ruler-band {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, #a1191b 0%, #e5352b 8%, #f39a2a 18%, #e7d63a 26%, #47b04b 34%, #2f7fd6 44%, #5a3ec8 54%, #7b2fbf 64%, #4a2a8c 78%, #2b2050 100%);
+}
+.ruler-ticks { position: relative; height: 4.6rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.tick { position: absolute; top: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+.tick::before { content: ""; display: block; width: 1px; height: 10px; background: var(--fg); margin: 0 auto 4px; opacity: 0.6; }
+.tick b { display: block; color: var(--fg); font-weight: 500; }
+.tick:first-child { transform: none; text-align: left; }
+.tick:first-child::before { margin-left: 0; }
+.tick:last-child { transform: translateX(-100%); text-align: right; }
+.tick:last-child::before { margin-right: 0; }
+.ruler-note { font-size: var(--step--1); color: var(--muted); margin: 0.25rem 0 0; }
+
+/* ---------- timeline ---------- */
+.timeline-sec { padding-block: 1.5rem 2rem; border-top: 1px solid var(--line); }
+.timeline-sec h2 { font-size: var(--step-2); margin-bottom: 1rem; }
+.track { overflow-x: auto; padding-bottom: 0.5rem; }
+.track ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; min-width: max-content; }
+.track li { width: 9.5rem; padding: 0.9rem 0.9rem 0 0; border-top: 2px solid var(--line); position: relative; }
+.track li::before { content: ""; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--muted); }
+.track li.nobel { border-top-color: var(--accent); }
+.track li.nobel::before { background: var(--accent); border-color: var(--accent); }
+.track .yr { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; font-variant-numeric: tabular-nums; }
+.track .ev { font-size: 0.86rem; color: var(--muted); line-height: 1.35; display: block; margin-top: 0.15rem; }
+.track li.nobel .yr { color: var(--accent); }
+.track li.nobel .ev { color: var(--fg); font-weight: 500; }
+
+/* ---------- episode nav ---------- */
+.ep-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-block: 0.5rem 2rem; margin: 0; list-style: none; padding-left: 0; }
+.ep-nav a { display: inline-flex; gap: 0.5rem; align-items: baseline; text-decoration: none; color: var(--fg); border: 1px solid var(--line); background: var(--surface); padding: 0.45rem 0.8rem; border-radius: 999px; font-size: 0.92rem; }
+.ep-nav a:hover { border-color: var(--accent); }
+.ep-nav .n { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; }
+
+/* ---------- episodes ---------- */
+.episode { padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.ep-head { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.ep-kicker { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); }
+.ep-num { color: var(--ruby); font-weight: 500; }
+.badge { font-family: var(--font-mono); font-size: 0.75rem; padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid currentColor; }
+.badge.nobel { color: var(--accent); background: var(--accent-soft); }
+.ep-head h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.01em; }
+.ep-role { margin: 0; color: var(--muted); max-width: 70ch; }
+
+.ep-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem; align-items: start; }
+@media (max-width: 860px) { .ep-grid { grid-template-columns: minmax(0, 1fr); } }
+.ep-info { min-width: 0; }
+.ep-info ol, .ep-info ul { padding-left: 1.2rem; margin: 0.5rem 0 1.25rem; display: grid; gap: 0.4rem; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem 1rem; margin: 0; font-size: 0.92rem; }
+.facts dt { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; padding-top: 0.15rem; }
+.facts dd { margin: 0; min-width: 0; }
+@media (max-width: 480px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts dd { margin-bottom: 0.5rem; } }
+
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; min-width: 0; }
+.gallery .media:first-child { grid-column: 1 / -1; }
+@media (max-width: 560px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+.media { margin: 0; display: grid; gap: 0.4rem; min-width: 0; }
+.media img, .media video { display: block; width: 100%; max-width: 100%; height: auto; background: var(--plate); border: 1px solid var(--line); border-radius: 6px; }
+.media figcaption { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+
+.episode-video { margin: 0 0 2rem; display: grid; gap: 0.5rem; }
+.episode-video video { width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0f1121; border-radius: 10px; border: 1px solid var(--line); }
+.episode-video figcaption { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- script ---------- */
+.script { margin-top: 1.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.script summary { cursor: pointer; padding: 0.9rem 1.1rem; font-weight: 600; list-style: none; display: flex; gap: 0.6rem; align-items: center; }
+.script summary::-webkit-details-marker { display: none; }
+.script summary::before { content: "+"; font-family: var(--font-mono); color: var(--accent); width: 1ch; }
+.script[open] summary::before { content: "−"; }
+.script-body { padding: 0 1.1rem 1.25rem; max-width: 78ch; }
+.script-body h4 { font-size: var(--step-1); margin: 1.75rem 0 0.6rem; padding-top: 1rem; border-top: 1px dashed var(--line); }
+.script-body h4:first-child { margin-top: 0.5rem; border-top: 0; padding-top: 0; }
+.script-body p { margin: 0.5rem 0; }
+.script-body hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+.cue { font-size: 0.92rem; color: var(--muted); }
+.cue strong { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--fg); font-weight: 500; }
+.cue.sim strong { color: var(--accent); }
+.cue.note strong { color: var(--ruby); }
+.narration { margin: 0.6rem 0 0.9rem; padding: 0.2rem 0 0.2rem 1rem; border-left: 3px solid var(--accent); }
+.narration p { margin: 0.45rem 0; font-size: 1.02rem; }
+.media-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.75rem; margin: 0.6rem 0 1rem; }
+
+/* ---------- references / run ---------- */
+.refs, .run { padding-block: 2.5rem; border-top: 1px solid var(--line); }
+.refs > h2, .run > h2 { font-size: var(--step-3); margin-bottom: 1rem; }
+.refs-body { max-width: 100%; }
+.refs-body h3 { font-size: var(--step-1); margin: 1.75rem 0 0.6rem; }
+.refs-body h4 { display: none; }
+.refs-body > p:first-of-type { display: none; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.9rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:last-child { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9rem; color: var(--muted); margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.legend b { font-family: var(--font-mono); color: var(--fg); font-weight: 500; }
+.run p { max-width: 68ch; }
+pre.code, .run pre { font-family: var(--font-mono); font-size: 0.85rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; }
+footer { padding-block: 2rem 3rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+.pnav{position:sticky;top:0;z-index:40;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);background:rgba(10,13,26,.86);border-bottom:1px solid var(--line)}
+.pnav-in{max-width:1180px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem}
+.pbrand img{width:28px;height:28px;border-radius:7px}
+.plinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plinks a{text-decoration:none;color:var(--muted);font-size:.86rem;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid transparent}
+.plinks a:hover{color:var(--fg);border-color:var(--line)}
+.plinks a.act{color:var(--fg);background:var(--accent-soft);border-color:var(--accent)}
+.plinks a.yt{color:#ffd7e1;background:rgba(255,47,95,.16);border-color:rgba(255,77,120,.45)}
+</style>
+</head>
+<body>
+<nav class="pnav" aria-label="Photonization Navigation">
+  <div class="pnav-in">
+    <a class="pbrand" href="../">
+      <img src="../assets/photonization_icon.png" alt="Photonization" width="28" height="28">
+      <span>Photonization</span>
+    </a>
+    <div class="plinks">
+      <a href="../#photonics-fundamentals">Photonics Fundamentals</a>
+      <a class="act" href="../#research-stories">Research Stories</a>
+      <a href="#papers">Landmark Papers</a>
+      <a class="yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">YouTube @Photonization ↗</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Photonization · Research Stories · Attosecond Science - 1</span>
+    <h1>Faster Than Light Can Blink</h1>
+    <p class="lede">From the first laser in 1960 to the <strong>2018</strong> and <strong>2023 Nobel Prizes in Physics</strong>.
+      One chain of ideas: intense light drives nonlinear optics, chirped pulse amplification makes it strong enough to tear atoms open,
+      and the returning electrons flash attosecond pulses. Each episode below pairs the full narrated film, complete narration script, and numerical physics plates exploring every discovery.</p>
+    <div class="ruler" aria-label="Wavelengths along the story, from the ruby laser to attosecond XUV pulses">
+      <div class="ruler-band"></div>
+      <div class="ruler-ticks">
+        <span class="tick" style="left:0%"><b>694 nm</b>ruby laser, 1960</span>
+        <span class="tick" style="left:27%"><b>347 nm</b>second harmonic, 1961</span>
+        <span class="tick" style="left:64%"><b>32 nm</b>33rd harmonic, 1988</span>
+        <span class="tick" style="left:100%"><b>~10 nm</b>attosecond XUV</span>
+      </div>
+      <p class="ruler-note">Each step shorter in wavelength is also a step shorter in time: an XUV burst of a few hundred attoseconds needs tens of electron-volts of bandwidth.</p>
+    </div>
+  </header>
+
+  <section class="timeline-sec" aria-labelledby="tl-title">
+    <h2 id="tl-title">The arc</h2>
+    <div class="track" tabindex="0" aria-label="Timeline, scrolls sideways">
+      <ol>
+        <li><span class="yr">1960</span><span class="ev">Maiman's ruby laser</span></li>
+        <li><span class="yr">1961</span><span class="ev">Franken: optical harmonics</span></li>
+        <li><span class="yr">1962</span><span class="ev">Theory of nonlinear optics, phase matching</span></li>
+        <li><span class="yr">1965</span><span class="ev">Keldysh: tunnelling vs multiphoton</span></li>
+        <li><span class="yr">1970</span><span class="ev">Ashkin: radiation-pressure trapping</span></li>
+        <li><span class="yr">1979</span><span class="ev">Agostini: above-threshold ionization</span></li>
+        <li><span class="yr">1985</span><span class="ev">Strickland &amp; Mourou: CPA</span></li>
+        <li><span class="yr">1986</span><span class="ev">Single-beam optical tweezers</span></li>
+        <li><span class="yr">1988</span><span class="ev">L'Huillier et al.: harmonic plateau</span></li>
+        <li><span class="yr">1993</span><span class="ev">Corkum: three-step model</span></li>
+        <li><span class="yr">1994</span><span class="ev">Lewenstein et al.: quantum HHG theory</span></li>
+        <li><span class="yr">2001</span><span class="ev">First attosecond pulses measured</span></li>
+        <li><span class="yr">2010</span><span class="ev">Delay in photoemission</span></li>
+        <li><span class="yr">2017</span><span class="ev">43-as soft-X-ray pulses</span></li>
+        <li class="nobel"><span class="yr">2018</span><span class="ev">Nobel: Ashkin; Mourou &amp; Strickland</span></li>
+        <li><span class="yr">2021</span><span class="ev">HHG makes optical cat states</span></li>
+        <li class="nobel"><span class="yr">2023</span><span class="ev">Nobel: Agostini, Krausz, L'Huillier</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <nav aria-label="Episodes">
+    <ul class="ep-nav">
+      <li><a href="#e1"><span class="n">1</span>The Laser Lights the Fuse</a></li>
+      <li><a href="#e2"><span class="n">2</span>Tweezers Made of Light</a></li>
+      <li><a href="#e3"><span class="n">3</span>Stretch, Amplify, Compress</a></li>
+      <li><a href="#e4"><span class="n">4</span>When Light Tears Atoms Apart</a></li>
+      <li><a href="#e5"><span class="n">5</span>The Three-Step Model</a></li>
+      <li><a href="#e6"><span class="n">6</span>Catching the Attosecond</a></li>
+      <li><a href="#e7"><span class="n">7</span>Faster, Shorter, Quantum</a></li>
+    </ul>
+  </nav>
+
+
+<section class="episode" id="e1" aria-labelledby="e1-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 1</span><span class="ep-years">1960–1962</span></div>
+    <h2 id="e1-title">The Laser Lights the Fuse</h2>
+    <p class="ep-role">origin story; sets up "intensity changes the rules"</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E01_laser_and_nonlinear_optics.mp4" controls preload="metadata" playsinline aria-label="Episode 1 full video"></video><figcaption>Full episode · 4:42 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>Ordinary light barely changes the materials it passes through, but intense laser light can make a material respond <em>nonlinearly</em>.</li><li>A nonlinear response creates new colours (harmonics).</li><li>New colours build up only if the waves stay in step (phase matching), an idea that returns in every later episode.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>4:42</dd>
+        <dt>Papers on screen</dt><dd>Maiman 1960 · Franken et al. 1961 · Armstrong, Bloembergen, Ducuing &amp; Pershan 1962</dd>
+        <dt>Physics Model</dt><dd>Coupled-wave SHG, phase mismatch &amp; quasi-phase matching solver</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e01_shg_growth.mp4" controls muted loop playsinline preload="metadata" aria-label="Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched"></video><figcaption>Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched</figcaption></figure><figure class="media"><img src="media/e01_shg_depletion.png" alt="Full conversion with pump depletion (tanh² law)" loading="lazy"><figcaption>Full conversion with pump depletion (tanh² law)</figcaption></figure><figure class="media"><img src="media/e01_shg_growth.png" alt="Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched" loading="lazy"><figcaption>Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched</figcaption></figure><figure class="media"><img src="media/e01_shg_sinc.png" alt="Phase-matching curve, η ∝ sinc²(ΔkL/2)" loading="lazy"><figcaption>Phase-matching curve, η ∝ sinc²(ΔkL/2)</figcaption></figure></div>
+  </div>
+  <details class="script" id="e1-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:50)</h4>
+<p class="cue"><strong>VISUAL:</strong> Black screen. A single red dot appears, then a faint violet dot beside it. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 1961, a few physicists in Michigan shone red light into a crystal, and a little ultraviolet came out the other side. The amount was tiny, roughly one photon in a hundred million. But that faint spot started a chain of discoveries that leads to two Nobel Prizes: 2018 and 2023. This series follows that chain, from the first laser to flashes of light so short that they can freeze the motion of electrons.</p></blockquote>
+<p class="cue"><strong>ON-SCREEN TITLE:</strong> <em>Faster Than Light Can Blink — Episode 1: The Laser Lights the Fuse</em></p>
+<h4>SCENE 2 — Light that behaves (0:50–2:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Animated sunlight through a prism; a spring-and-mass "electron on a spring" model of an atom. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In everyday optics, light is polite. It bends, reflects and splits into colours, but red light stays red. That's because an electron in a material responds like a mass on a spring: push it gently and it oscillates at exactly the frequency you push it with. Physicists call this a <em>linear</em> response, because the polarisation of the material is proportional to the electric field of the light.</p><p>Push the spring hard enough, though, and it stops being a perfect spring. The response picks up extra terms: one proportional to the field squared, another to the field cubed. Those terms oscillate at <em>twice</em> and <em>three times</em> the original frequency. To reach that regime you need electric fields comparable to the fields inside atoms, and no lamp in 1959 came close.</p></blockquote>
+<p class="cue"><strong>ON-SCREEN EQUATION:</strong> P = ε₀(χ⁽¹⁾E + χ⁽²⁾E² + χ⁽³⁾E³ + …)</p>
+<h4>SCENE 3 — The laser (2:30–4:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Archive-style reconstruction of a ruby rod in a helical flash lamp; a coherent red beam. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In May 1960, Theodore Maiman at Hughes Research Laboratories got a ruby crystal to lase. Laser light is coherent: all of it is in step and in one direction, so it can be focused to a tiny spot. For the first time, light could be concentrated enough to stretch the atomic springs.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> T. H. Maiman, <em>Nature</em> 187, 493 (1960)</p>
+<h4>SCENE 4 — The first nonlinear-optics experiment (4:00–5:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Diagram: ruby laser (694 nm) → quartz crystal → prism → photographic plate showing a strong red spot and a very faint UV spot at 347 nm. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Peter Franken and his colleagues at the University of Michigan focused a ruby laser pulse into quartz and used a prism to separate the colours. Next to the red spot on the plate was a second, very faint spot at exactly half the wavelength. Light had doubled its frequency.</p><p>It's often told that the spot was so faint that the journal's production staff mistook it for a speck of dirt and removed it from the printed figure. True or not, the result was real: <em>second-harmonic generation</em> had arrived, and with it the field of nonlinear optics.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> P. A. Franken et al., <em>Phys. Rev. Lett.</em> 7, 118 (1961)</p>
+<h4>SCENE 5 — Why so weak? Phase matching (5:30–8:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Two waves, a red fundamental and a violet harmonic, travelling through a crystal. Because of dispersion they drift out of step. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Why was the ultraviolet so faint? Within a year, Armstrong, Bloembergen, Ducuing and Pershan at Harvard worked out the full theory. Every slice of the crystal generates a little second-harmonic light. But the fundamental and the harmonic travel at slightly different speeds, so after a short distance, the <em>coherence length</em>, the new light comes out of step with the light made earlier and starts cancelling it.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e01_shg_growth.mp4" controls muted loop playsinline preload="metadata" aria-label="Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched"></video><figcaption>Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched</figcaption></figure><figure class="media"><img src="media/e01_shg_growth.png" alt="Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched" loading="lazy"><figcaption>Second-harmonic growth along the crystal: phase matched, mismatched, quasi-phase matched</figcaption></figure></div>
+<blockquote class="narration"><p>Here's a simulation of their coupled-wave equations. The red curve is the mismatched case: the harmonic grows, then falls back to zero, again and again. It never gets anywhere. The blue curve is perfect phase matching: every slice adds in step, and the harmonic power grows with the square of the crystal length.</p><p>In the same paper they suggested a clever fix. If the crystal's nonlinearity flips sign every coherence length, the bit that would have cancelled now adds up instead. That's the green staircase: <em>quasi-phase matching</em>. It took decades to make reliably, in periodically poled crystals, and it's now in countless green laser pointers and quantum-optics labs.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e01_shg_sinc.png" alt="Phase-matching curve, η ∝ sinc²(ΔkL/2)" loading="lazy"><figcaption>Phase-matching curve, η ∝ sinc²(ΔkL/2)</figcaption></figure></div>
+<blockquote class="narration"><p>Phase matching is a sharp condition. The efficiency follows a sinc-squared curve: get the wave-vector mismatch slightly wrong and most of the output is gone.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e01_shg_depletion.png" alt="Full conversion with pump depletion (tanh² law)" loading="lazy"><figcaption>Full conversion with pump depletion (tanh² law)</figcaption></figure></div>
+<blockquote class="narration"><p>With perfect phase matching and enough intensity, the conversion can, in principle, go all the way. The pump empties into the harmonic, following a hyperbolic-tangent law.</p></blockquote>
+<h4>SCENE 6 — What this unlocked (8:30–10:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Montage: green laser pointers, frequency combs, entangled-photon sources, a femtosecond laser lab. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Nicolaas Bloembergen shared the 1981 Nobel Prize in Physics for his contributions to laser spectroscopy, with nonlinear optics at its heart. But the deeper lesson of 1961 is simple: <em>intensity changes the rules</em>. Light intense enough doesn't just illuminate matter, it reshapes it.</p><p>From here the story splits in two. One branch asks what happens when you use light's force to <em>hold</em> matter. The other asks how intense and how short a light pulse can get. Both branches end in Stockholm in 2018.</p></blockquote>
+<h4>SCENE 7 — Hook (10:00–10:50)</h4>
+<p class="cue"><strong>VISUAL:</strong> A glowing microscopic bead hovering in a laser focus. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Light carries momentum, so it pushes. Arthur Ashkin wondered whether it could also <em>grab</em>. Next time: tweezers made of light.</p></blockquote>
+<hr>
+<p><strong>Simulation scope</strong></p>
+<ul><li>Coupled-wave equations reproduce phase-matched, mismatched, and quasi-phase-matched scaling laws and tanh² pump depletion dynamics.</li></ul></div>
+  </details>
+</section>
+
+<section class="episode" id="e2" aria-labelledby="e2-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 2</span><span class="ep-years">1970–1993</span><span class="badge nobel">Nobel 2018</span></div>
+    <h2 id="e2-title">Tweezers Made of Light</h2>
+    <p class="ep-role">Arthur Ashkin (half of the 2018 Physics prize)</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E02_optical_tweezers.mp4" controls preload="metadata" playsinline aria-label="Episode 2 full video"></video><figcaption>Full episode · 4:34 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>Light exerts two forces: a <em>scattering</em> force that pushes and a <em>gradient</em> force that pulls towards bright light.</li><li>A single, tightly focused beam can trap a particle in 3D, but only if the gradient force wins.</li><li>Brownian motion in the trap turns tweezers into piconewton force meters.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>4:34</dd>
+        <dt>Papers on screen</dt><dd>Ashkin 1970 · Ashkin, Dziedzic, Bjorkholm &amp; Chu 1986 · Ashkin &amp; Dziedzic 1987 · Svoboda, Schmidt, Schnapp &amp; Block 1993</dd>
+        <dt>Physics Model</dt><dd>Rayleigh gradient &amp; scattering force trap with Brownian Langevin trajectories</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e02_brownian.mp4" controls muted loop playsinline preload="metadata" aria-label="Brownian bead in the trap and stiffness calibration from its power spectrum"></video><figcaption>Brownian bead in the trap and stiffness calibration from its power spectrum</figcaption></figure><figure class="media"><img src="media/e02_axial_force.png" alt="Axial trapping force and Ashkin&#x27;s stability criterion" loading="lazy"><figcaption>Axial trapping force and Ashkin&#x27;s stability criterion</figcaption></figure><figure class="media"><img src="media/e02_brownian.png" alt="Brownian bead in the trap and stiffness calibration from its power spectrum" loading="lazy"><figcaption>Brownian bead in the trap and stiffness calibration from its power spectrum</figcaption></figure></div>
+  </div>
+  <details class="script" id="e2-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:45)</h4>
+<p class="cue"><strong>VISUAL:</strong> Microscope footage style: a bacterium drifts, a laser focus appears, and the cell is suddenly held still and dragged across the field. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Picking up a single living bacterium without touching it sounds like science fiction. In 1987 Arthur Ashkin did it with nothing but a focused laser beam. Three decades later, at 96, he received the Nobel Prize for it.</p></blockquote>
+<p class="cue"><strong>ON-SCREEN:</strong> Nobel Prize in Physics 2018: Arthur Ashkin, "for the optical tweezers and their application to biological systems"</p>
+<h4>SCENE 2 — Light pushes (0:45–2:45)</h4>
+<p class="cue"><strong>VISUAL:</strong> Photons drawn as arrows bouncing off a sail and transferring momentum. A comet tail points away from the Sun. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Light carries momentum. Kepler suspected as much when he saw comet tails pointing away from the Sun. But the push of sunlight is absurdly weak. A laser changes that, because it concentrates the light onto a spot a micrometre across.</p><p>At Bell Labs in 1970, Ashkin pointed a laser at micron-sized latex spheres floating in water. They shot forward along the beam. They were also pulled <em>sideways into</em> the beam, towards the brightest part. Using two opposing beams, he could hold a sphere in place.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> A. Ashkin, <em>Phys. Rev. Lett.</em> 24, 156 (1970)</p>
+<h4>SCENE 3 — Two forces (2:45–4:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> A transparent sphere in a Gaussian beam. Refracted rays bend and the recoil arrows point towards the beam centre. A second set of arrows shows reflection pushing forward. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Why sideways? A transparent bead acts like a tiny lens. Light bending through it changes direction, and by Newton's third law the bead recoils the other way, towards where the light is most intense. That's the <em>gradient force</em>. Reflection and absorption give the <em>scattering force</em>, which just pushes the bead along the beam.</p><p>To trap something with a single beam, the gradient force along the beam has to beat the push. Ashkin's insight was that a very steep focus makes the intensity gradient along the beam huge.</p></blockquote>
+<h4>SCENE 4 — The single-beam trap (4:30–6:30)</h4>
+<p class="cue sim"><strong>[SIM] <code>e02_axial_force.png</code> (left panel):</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e02_axial_force.png" alt="Axial trapping force and Ashkin&#x27;s stability criterion" loading="lazy"><figcaption>Axial trapping force and Ashkin&#x27;s stability criterion</figcaption></figure></div>
+<blockquote class="narration"><p>Here's the force along the beam on a 100-nanometre bead. With a gentle lens, the red curve, there's still a zero crossing, but it sits well downstream of the focus and the trap is shallow and fragile. With a high-numerical-aperture microscope objective, the blue curve, the force turns sharply negative just past the focus: push the bead forward and it's pulled back. That's a stable 3D trap.</p></blockquote>
+<p class="cue sim"><strong>[SIM] <code>e02_axial_force.png</code> (right panel):</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e02_axial_force.png" alt="Axial trapping force and Ashkin&#x27;s stability criterion" loading="lazy"><figcaption>Axial trapping force and Ashkin&#x27;s stability criterion</figcaption></figure></div>
+<blockquote class="narration"><p>The right panel shows Ashkin's stability criterion: the ratio of the pulling gradient force to the pushing scattering force. Below one, in the red band, the bead is simply blown away. Larger particles and weaker focusing push you into that band, and only tight focusing keeps the trap working.</p><p>In 1986 Ashkin, with Joseph Dziedzic, John Bjorkholm and Steven Chu, demonstrated exactly this: a single-beam gradient-force trap. We now call it <em>optical tweezers</em>. Chu went on to use related ideas to cool and trap atoms, which earned him a share of the 1997 Nobel Prize.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> A. Ashkin et al., <em>Opt. Lett.</em> 11, 288 (1986) <strong>ACCURACY NOTE:</strong> the simulation uses the Rayleigh (small-particle) force formulas and a paraxial estimate of the beam waist. It shows the trends correctly; the exact numbers at high NA need full vector-diffraction models.</p>
+<h4>SCENE 5 — Grabbing life (6:30–8:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Reconstructions of trapped viruses and bacteria; infrared light shown passing harmlessly through a cell. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 1987 Ashkin and Dziedzic trapped viruses and living bacteria. Switching to infrared light, which cells absorb only weakly, let them hold living cells without "opticution", Ashkin's own word for cooking a sample with the beam. The tool had found its calling: biology.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> A. Ashkin, J. M. Dziedzic, <em>Science</em> 235, 1517 (1987)</p>
+<h4>SCENE 6 — A force meter for molecules (8:00–10:30)</h4>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e02_brownian.mp4" controls muted loop playsinline preload="metadata" aria-label="Brownian bead in the trap and stiffness calibration from its power spectrum"></video><figcaption>Brownian bead in the trap and stiffness calibration from its power spectrum</figcaption></figure></div>
+<blockquote class="narration"><p>A trapped bead is never perfectly still. Water molecules kick it constantly. That jitter, Brownian motion, turns out to be a gift.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e02_brownian.png" alt="Brownian bead in the trap and stiffness calibration from its power spectrum" loading="lazy"><figcaption>Brownian bead in the trap and stiffness calibration from its power spectrum</figcaption></figure></div>
+<blockquote class="narration"><p>Left: the bead's position over time. Middle: the positions follow a Boltzmann distribution, and its width tells us the trap stiffness directly. Right: the power spectrum of the motion is a Lorentzian. Its corner frequency, where the curve bends, gives the stiffness a second, independent way. In our simulation both methods recover the true stiffness of 20 piconewtons per micrometre to within about three per cent.</p><p>Once you know the stiffness, measuring the bead's displacement gives you the force on it. In 1993 Steven Block's group attached a bead to kinesin, the motor protein that hauls cargo inside cells, and watched it walk in discrete 8-nanometre steps. Single-molecule biophysics had begun.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> K. Svoboda et al., <em>Nature</em> 365, 721 (1993)</p>
+<h4>SCENE 7 — Legacy and hook (10:30–12:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Montage: DNA stretching, sorting cells, trapped atoms in optical lattices (quantum computing), levitated nanoparticles cooled to their quantum ground state. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Optical tweezers now stretch DNA, sort cells, and even hold individual atoms in arrays for quantum computers. Ashkin shared the 2018 prize with two people who had pushed light in a completely different direction: not gentle and steady, but brutally intense and unimaginably short.</p><p>Next time: how do you amplify a laser pulse a million times without blowing up the laser? You stretch it first.</p></blockquote>
+<hr>
+<p><strong>Production notes:</strong> for scene 3, a simple ray-optics animation (Blender or Manim) is more intuitive than the force plot; use the plot afterwards as the "proof".</p></div>
+  </details>
+</section>
+
+<section class="episode" id="e3" aria-labelledby="e3-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 3</span><span class="ep-years">1969–1996</span><span class="badge nobel">Nobel 2018</span></div>
+    <h2 id="e3-title">Stretch, Amplify, Compress</h2>
+    <p class="ep-role">Gérard Mourou and Donna Strickland (half of the 2018 Physics prize)</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E03_chirped_pulse_amplification.mp4" controls preload="metadata" playsinline aria-label="Episode 3 full video"></video><figcaption>Full episode · 4:33 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>Short pulses can't simply be amplified: the peak power damages the amplifier through self-focusing (a large B-integral).</li><li>CPA stretches the pulse in time by spreading its colours, amplifies it safely, then compresses it back.</li><li>CPA made terawatt-to-petawatt table-top lasers possible, which are the drivers of attosecond science (Episodes 4–7).</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>4:33</dd>
+        <dt>Papers on screen</dt><dd>Treacy 1969 · Strickland &amp; Mourou 1985 · Spence, Kean &amp; Sibbett 1991 · Perry &amp; Mourou 1994 · Mourou, Tajima &amp; Bulanov 2006</dd>
+        <dt>Physics Model</dt><dd>Grating compressor dispersion, stretcher/amplifier B-integral scaling</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e03_cpa.mp4" controls muted loop playsinline preload="metadata" aria-label="Chirped pulse amplification: stretch, amplify, compress"></video><figcaption>Chirped pulse amplification: stretch, amplify, compress</figcaption></figure><figure class="media"><img src="media/e03_b_integral.png" alt="B-integral in the amplifier against stretch factor" loading="lazy"><figcaption>B-integral in the amplifier against stretch factor</figcaption></figure><figure class="media"><img src="media/e03_cpa_stages.png" alt="The three CPA stages, with the chirp shown as instantaneous frequency" loading="lazy"><figcaption>The three CPA stages, with the chirp shown as instantaneous frequency</figcaption></figure></div>
+  </div>
+  <details class="script" id="e3-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:50)</h4>
+<p class="cue"><strong>VISUAL:</strong> A laser amplifier crystal; a pulse enters, the beam collapses into filaments and the crystal cracks (stylised). <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>By the early 1980s laser physicists had hit a wall. They could make very short pulses, but they couldn't make them much more powerful. Amplify a short pulse too far and it destroys the amplifier. The solution came from a graduate student and her supervisor in Rochester, and it won the other half of the 2018 Nobel Prize.</p></blockquote>
+<p class="cue"><strong>ON-SCREEN:</strong> Nobel Prize in Physics 2018: Gérard Mourou and Donna Strickland, "for their method of generating high-intensity, ultra-short optical pulses"</p>
+<h4>SCENE 2 — The intensity wall (0:50–3:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Graph of peak laser intensity versus year: rapid rise in the 1960s, then a flat plateau. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Power is energy divided by time. Squeeze a fixed energy into a shorter pulse and the peak power soars. But inside an amplifier, intense light changes the refractive index of the glass itself: the optical Kerr effect, the cubic term from Episode 1. The beam starts focusing itself, gets even more intense, and tears the material apart.</p><p>Laser engineers track this with a number called the <em>B-integral</em>, the extra phase the light picks up from its own intensity. Once it passes a few radians, you're in trouble.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e03_b_integral.png" alt="B-integral in the amplifier against stretch factor" loading="lazy"><figcaption>B-integral in the amplifier against stretch factor</figcaption></figure></div>
+<blockquote class="narration"><p>Here's a realistic case: a 30-femtosecond pulse amplified to one millijoule in a titanium-sapphire crystal. Without any trick, the B-integral is about 9 radians, deep in the damage zone. The way out is on the horizontal axis: the stretch factor.</p></blockquote>
+<h4>SCENE 3 — The idea (3:00–5:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> A pulse drawn as a rainbow packet; a dispersive element spreads it so red leads and blue trails; the packet becomes long and dim. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>A short pulse contains many colours. Send it through a dispersive element, such as a long fibre or a pair of diffraction gratings, and the colours travel different path lengths. Red runs ahead, blue lags behind. The pulse becomes <em>chirped</em>, like a bird call sweeping in pitch, and much longer. Same energy, far lower peak power.</p><p>Now amplify that long, gentle pulse safely. Finally, send it through a second dispersive element with the <em>opposite</em> sign: the blue catches up with the red, and the pulse snaps back to its original duration, now carrying a million times more energy.</p><p>Grating-pair compressors had been described by Edmond Treacy in 1969. Donna Strickland, a PhD student working with Gérard Mourou at the University of Rochester's Laboratory for Laser Energetics, put the full chain together, and they published it in 1985: a three-page paper called "Compression of amplified chirped optical pulses".</p></blockquote>
+<p class="cue"><strong>PAPER CARDS:</strong> E. B. Treacy, <em>IEEE J. Quantum Electron.</em> 5, 454 (1969) · D. Strickland, G. Mourou, <em>Opt. Commun.</em> 56, 219 (1985)</p>
+<h4>SCENE 4 — Watch it happen (5:30–8:00)</h4>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e03_cpa.mp4" controls muted loop playsinline preload="metadata" aria-label="Chirped pulse amplification: stretch, amplify, compress"></video><figcaption>Chirped pulse amplification: stretch, amplify, compress</figcaption></figure></div>
+<blockquote class="narration"><p>Here's chirped pulse amplification simulated with Fourier optics. A 30-femtosecond pulse is stretched by a factor of about six thousand, to roughly 185 picoseconds. Its peak drops by the same factor. Now we amplify by a million; the peak rises, but stays far below the danger line. Then the compressor removes the chirp, and the pulse collapses back to 30 femtoseconds with a peak power of about 30 gigawatts.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e03_cpa_stages.png" alt="The three CPA stages, with the chirp shown as instantaneous frequency" loading="lazy"><figcaption>The three CPA stages, with the chirp shown as instantaneous frequency</figcaption></figure></div>
+<blockquote class="narration"><p>The three stages side by side. In the middle panel the grey line is the instantaneous frequency: it sweeps from red to blue across the stretched pulse. That's the chirp, which the compressor undoes. With stretching, the B-integral in the amplifier falls from about 9 radians to about 0.002.</p></blockquote>
+<h4>SCENE 5 — The table-top revolution (8:00–10:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Ti:sapphire crystal glowing; timeline: 1991 femtosecond Ti:sapphire oscillator → terawatt → petawatt. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>CPA met its ideal partner in 1991, when Sibbett's group in St Andrews showed that a titanium-sapphire laser could mode-lock itself and produce pulses of about 60 femtoseconds. Ti:sapphire plus CPA became the standard ultrafast laser. Within a few years, room-sized systems reached terawatts and then petawatts: peak powers far beyond that of the whole electricity grid, for a few femtoseconds at a time.</p></blockquote>
+<p class="cue"><strong>PAPER CARDS:</strong> D. E. Spence et al., <em>Opt. Lett.</em> 16, 42 (1991) · M. D. Perry, G. Mourou, <em>Science</em> 264, 917 (1994)</p>
+<h4>SCENE 6 — What CPA made possible (10:00–11:15)</h4>
+<p class="cue"><strong>VISUAL:</strong> Montage: femtosecond laser eye surgery, micromachining, laser-plasma accelerators. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>CPA lasers now cut corneas in eye surgery and machine stents and glass. Focused hard enough, they push electrons to near the speed of light, opening up relativistic optics and laser-driven particle accelerators.</p><p>Donna Strickland became only the third woman to win the Nobel Prize in Physics, after Marie Curie and Maria Goeppert Mayer.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> G. A. Mourou, T. Tajima, S. V. Bulanov, <em>Rev. Mod. Phys.</em> 78, 309 (2006)</p>
+<h4>SCENE 7 — Hook (11:15–12:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> An atom's electron cloud distorting, then being ripped open by a laser field. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>With CPA, a focused laser field could rival the field that binds an electron to its atom. What happens then is not gentle frequency doubling anymore. The atom is torn open, and out comes light that no one expected. Next time: when light tears atoms apart.</p></blockquote>
+<hr>
+<p><strong>Model &amp; Historical Scope Notes</strong></p>
+<ul><li>The simulation uses illustrative parameters (1 nJ seed, 10⁶ gain, 1 cm beam, 10 cm Ti:sapphire, n₂ ≈ 3×10⁻²⁰ m²/W). These are not the 1985 experimental values: the original work used a fibre stretcher and a Nd:glass amplifier.</li><li>Donna Strickland became the third woman awarded the Nobel Prize in Physics in 2018.</li></ul></div>
+  </details>
+</section>
+
+<section class="episode" id="e4" aria-labelledby="e4-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 4</span><span class="ep-years">1965–1992</span></div>
+    <h2 id="e4-title">When Light Tears Atoms Apart</h2>
+    <p class="ep-role">bridge from the 2018 prize to the 2023 prize; introduces Agostini and L'Huillier</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E04_strong_field_ionization.mp4" controls preload="metadata" playsinline aria-label="Episode 4 full video"></video><figcaption>Full episode · 4:22 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>At very high intensity, atoms ionize by <em>tunnelling</em> through a barrier bent by the laser field; the Keldysh parameter tells you which regime you're in.</li><li>Agostini discovered that electrons can absorb <em>more</em> photons than they need (above-threshold ionization).</li><li>L'Huillier and colleagues found that high harmonics form a long, flat <em>plateau</em>, which no textbook theory could explain.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>4:22</dd>
+        <dt>Papers on screen</dt><dd>Keldysh 1965 · Agostini et al. 1979 · McPherson et al. 1987 · Ferray, L'Huillier et al. 1988</dd>
+        <dt>Physics Model</dt><dd>Keldysh parameter regimes &amp; classical rescattering cutoff mechanics</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e04_tunnelling.mp4" controls muted loop playsinline preload="metadata" aria-label="The laser field tilts the atom&#x27;s potential; tunnelling bursts at each field peak"></video><figcaption>The laser field tilts the atom&#x27;s potential; tunnelling bursts at each field peak</figcaption></figure><figure class="media"><img src="media/e04_keldysh_map.png" alt="Keldysh parameter for argon over intensity and wavelength" loading="lazy"><figcaption>Keldysh parameter for argon over intensity and wavelength</figcaption></figure><figure class="media"><img src="media/e04_simple_man.png" alt="Simple-man model: direct electrons end at 2 Up, rescattered ones near 10 Up" loading="lazy"><figcaption>Simple-man model: direct electrons end at 2 Up, rescattered ones near 10 Up</figcaption></figure></div>
+  </div>
+  <details class="script" id="e4-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:50)</h4>
+<p class="cue"><strong>VISUAL:</strong> An electron "staircase" of photon absorption, with the electron climbing past the top step and continuing upward. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Ionizing an atom is like climbing out of a well: you need a certain amount of energy, and no more. In 1979, in a lab near Paris, electrons broke that rule. They kept absorbing light after they were already free. It was the first sign that intense lasers had pushed atoms into a new kind of physics.</p></blockquote>
+<h4>SCENE 2 — Two ways out of an atom (0:50–3:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Split screen. Left: many small photon arrows stacking up (multiphoton ionization). Right: the Coulomb well tilted by a strong field, with the electron tunnelling through the thinned barrier. <strong>Simulation Visualization:</strong></p>
+<blockquote class="narration"><p>There are two ways a laser can free an electron. If each photon is too weak, the electron can absorb several at once, which is <em>multiphoton ionization</em>. But if the laser field itself is strong, it tilts the atom's potential well so far that the electron can <em>tunnel</em> out through the barrier, a purely quantum process.</p><p>In 1965 the Soviet theorist Leonid Keldysh showed that these are two limits of one theory. One number, now called the Keldysh parameter γ, decides between them. It compares the binding energy with the <em>ponderomotive energy</em> Up: the average wiggle energy of a free electron in the laser field. Large γ means multiphoton; small γ means tunnelling.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e04_keldysh_map.png" alt="Keldysh parameter for argon over intensity and wavelength" loading="lazy"><figcaption>Keldysh parameter for argon over intensity and wavelength</figcaption></figure></div>
+<blockquote class="narration"><p>Here's that parameter for argon, mapped over intensity and wavelength. Blue is multiphoton, red is tunnelling, and the thick line is γ = 1. Longer wavelengths and higher intensities push you into tunnelling, because Up grows with intensity times wavelength squared. The stars mark the 1988 harmonic experiment we'll meet shortly, a typical modern titanium-sapphire setup, and a mid-infrared driver.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> L. V. Keldysh, <em>Sov. Phys. JETP</em> 20, 1307 (1965)</p>
+<h4>SCENE 3 — Above-threshold ionization (3:30–6:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Electron energy spectrum with a series of peaks spaced by one photon energy. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 1979 Pierre Agostini and colleagues at Saclay measured the energies of electrons knocked out of xenon by an intense laser. Instead of a single peak, they found a series of peaks, each one photon energy apart. Electrons that were already free had kept absorbing photons. This is <em>above-threshold ionization</em>, and perturbation theory, the standard tool of atomic physics, could not explain it.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> P. Agostini et al., <em>Phys. Rev. Lett.</em> 42, 1127 (1979)</p>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e04_simple_man.png" alt="Simple-man model: direct electrons end at 2 Up, rescattered ones near 10 Up" loading="lazy"><figcaption>Simple-man model: direct electrons end at 2 Up, rescattered ones near 10 Up</figcaption></figure></div>
+<blockquote class="narration"><p>A wonderfully simple classical picture explains the overall shape. Treat the freed electron as a ball, born at rest at some instant in the oscillating field, then pushed around by it. Electrons that fly straight off end up with at most twice Up. But some are driven <em>back</em> to their parent ion and bounce off it; those can reach about ten times Up. The simulation reproduces both limits: 2.00 Up and 10.0 Up. Keep this picture of an electron being driven back to its parent ion in mind. It's the key to everything that follows.</p></blockquote>
+<h4>SCENE 4 — A surprising plateau (6:00–9:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Expected spectrum: harmonics falling off steeply, each one weaker than the last. Then the measured spectrum: a quick drop, then a long flat plateau, then a sharp edge. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Meanwhile, others were looking at the <em>light</em> coming out. In 1987 Charles Rhodes's group in Chicago reported high-order harmonics from noble gases driven by an ultraviolet laser. And in 1988 the Saclay group, including Anne L'Huillier, focused an infrared Nd:YAG laser into argon at about 10¹³ watts per square centimetre and saw odd harmonics all the way up to the 33rd, deep in the extreme ultraviolet at 32 nanometres.</p><p>The surprise was the <em>shape</em>. In Episode 1 each higher harmonic was much weaker than the one before. Here, after the first few, the harmonics stopped getting weaker. They formed a long <em>plateau</em> of almost equal strength, then ended abruptly at a <em>cutoff</em>. Nothing in perturbative nonlinear optics predicted that.</p></blockquote>
+<p class="cue"><strong>PAPER CARDS:</strong> A. McPherson et al., <em>J. Opt. Soc. Am. B</em> 4, 595 (1987) · M. Ferray et al., <em>J. Phys. B</em> 21, L31 (1988)</p>
+<p class="cue"><strong>VISUAL:</strong> Preview of <code>e05_hhg_spectrum.png</code>, labelled "coming next episode".</p>
+<h4>SCENE 5 — Why only odd harmonics? (9:30–10:45)</h4>
+<p class="cue"><strong>VISUAL:</strong> An atom in an oscillating field: the response in the first half cycle mirrors the response in the second half. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>One feature has a simple explanation. An atom is symmetric, so the laser drives it the same way every half cycle with the sign flipped. A signal that repeats every half cycle with a sign flip contains only <em>odd</em> multiples of the laser frequency. That's why the comb has only odd teeth.</p></blockquote>
+<h4>SCENE 6 — Hook (10:45–12:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> The plateau spectrum with a big question mark at the cutoff. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Where does the cutoff come from, and why is the plateau flat? In 1992 a computer simulation found a strikingly simple rule for the cutoff. A year later, a three-step story explained it with nothing more than Newton's laws. Next time: the three-step model, the idea behind the 2023 Nobel Prize.</p></blockquote>
+<hr>
+<p><strong>Model &amp; Historical Scope Notes</strong></p>
+<ul><li>The Keldysh map markers are approximate operating points. Only the Ferray et al. point (argon, 1064 nm, about 10¹³ W cm⁻²) is taken from the paper's abstract.</li><li>The simple-man model ignores the ATI peak comb (it is classical). The 2 Up and 10 Up limits are the established classical results.</li></ul></div>
+  </details>
+</section>
+
+<section class="episode" id="e5" aria-labelledby="e5-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 5</span><span class="ep-years">1992–1994</span></div>
+    <h2 id="e5-title">The Three-Step Model</h2>
+    <p class="ep-role">the central idea behind the 2023 prize</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E05_three_step_model_hhg.mp4" controls preload="metadata" playsinline aria-label="Episode 5 full video"></video><figcaption>Full episode · 4:44 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>HHG happens in three steps: tunnel out, accelerate, recombine.</li><li>The highest photon energy is Ip + 3.17 Up, which follows from Newton's laws alone.</li><li>The emission comes in bursts every half laser cycle, each lasting a fraction of a femtosecond: attosecond flashes.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>4:44</dd>
+        <dt>Papers on screen</dt><dd>Krause, Schafer &amp; Kulander 1992 · Schafer, Yang, DiMauro &amp; Kulander 1993 · Corkum 1993 · Lewenstein, Balcou, Ivanov, L'Huillier &amp; Corkum 1994</dd>
+        <dt>Physics Model</dt><dd>Classical three-step electron trajectories &amp; 1D time-dependent Schrödinger equation</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e05_tdse_wavefunction.mp4" controls muted loop playsinline preload="metadata" aria-label="The electron wave leaking out, swinging and returning (TDSE)"></video><figcaption>The electron wave leaking out, swinging and returning (TDSE)</figcaption></figure><figure class="media"><video src="media/e05_trajectories.mp4" controls muted loop playsinline preload="metadata" aria-label="Classical electron trajectories in the laser field"></video><figcaption>Classical electron trajectories in the laser field</figcaption></figure><figure class="media"><img src="media/e05_hhg_gabor.png" alt="Time-frequency map: XUV bursts every half cycle, with classical arcs" loading="lazy"><figcaption>Time-frequency map: XUV bursts every half cycle, with classical arcs</figcaption></figure><figure class="media"><img src="media/e05_hhg_spectrum.png" alt="HHG spectrum from the time-dependent Schrödinger equation" loading="lazy"><figcaption>HHG spectrum from the time-dependent Schrödinger equation</figcaption></figure><figure class="media"><img src="media/e05_return_energy.png" alt="Return energy peaks at 3.17 Up: short and long trajectories" loading="lazy"><figcaption>Return energy peaks at 3.17 Up: short and long trajectories</figcaption></figure><figure class="media"><img src="media/e05_trajectories.png" alt="Classical electron trajectories in the laser field" loading="lazy"><figcaption>Classical electron trajectories in the laser field</figcaption></figure></div>
+  </div>
+  <details class="script" id="e5-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:45)</h4>
+<p class="cue"><strong>VISUAL:</strong> A single electron leaves an atom, swings out, turns around and crashes back; a flash of violet light. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>The explanation for one of the strangest spectra in atomic physics fits on a napkin. An electron leaves its atom, the laser throws it back, and when it hits home it flashes. That flash, repeated twice per laser cycle, is where attosecond physics was born.</p></blockquote>
+<h4>SCENE 2 — A number from a computer (0:45–2:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Simulated spectra for several intensities; the cutoff marked and moving outward as intensity increases. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 1992 Jeffrey Krause, Kenneth Schafer and Kenneth Kulander at Livermore solved the Schrödinger equation for atoms in intense fields on a computer. They found that the cutoff of the plateau followed a simple rule: the ionization energy plus about three times the ponderomotive energy. A clean law like that hints at a simple mechanism underneath.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> J. L. Krause et al., <em>Phys. Rev. Lett.</em> 68, 3535 (1992)</p>
+<h4>SCENE 3 — Three steps (2:30–6:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Three panels animated one after another: (1) tunnelling through the bent barrier; (2) the electron swinging out and back; (3) recombination with a photon emitted. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 1993 Paul Corkum, and independently Schafer, Kulander and colleagues, proposed the picture.</p><p>Step one: near the peak of the field, the electron tunnels out of the atom. Step two: now free, it's just a charged particle in an oscillating field. The field drags it away, then reverses and drives it back. Step three: if it returns to the ion, it can recombine, releasing its ionization energy plus all the kinetic energy it gained on the trip as a single high-energy photon.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e05_trajectories.png" alt="Classical electron trajectories in the laser field" loading="lazy"><figcaption>Classical electron trajectories in the laser field</figcaption></figure></div>
+<blockquote class="narration"><p>Here are electron paths computed with nothing but Newton's second law. Each colour is an electron born at a different moment of the laser cycle. Some drift away for good. Others are pulled back across the origin, where the ion sits.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e05_return_energy.png" alt="Return energy peaks at 3.17 Up: short and long trajectories" loading="lazy"><figcaption>Return energy peaks at 3.17 Up: short and long trajectories</figcaption></figure></div>
+<blockquote class="narration"><p>And here's the energy they carry when they come back. It peaks at exactly 3.17 times Up, for electrons born about 18 degrees after the field maximum. Add the ionization energy and you get Corkum's cutoff law: Ip + 3.17 Up. Notice that each return energy below the maximum is reached by two paths: a <em>short</em> trajectory and a <em>long</em> one. Remember those two families; they matter in the next episode.</p></blockquote>
+<p class="cue"><strong>PAPER CARDS:</strong> P. B. Corkum, <em>Phys. Rev. Lett.</em> 71, 1994 (1993) · K. J. Schafer et al., <em>Phys. Rev. Lett.</em> 70, 1599 (1993)</p>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e05_trajectories.mp4" controls muted loop playsinline preload="metadata" aria-label="Classical electron trajectories in the laser field"></video><figcaption>Classical electron trajectories in the laser field</figcaption></figure></div>
+<blockquote class="narration"><p>Watch a whole family of electrons launched over half a cycle. They fly out, slow, turn, and race back. Each time an energetic one reaches the ion, there's a flash.</p></blockquote>
+<h4>SCENE 4 — The quantum version (6:00–8:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> The electron drawn as a wave packet: part of it leaks out, spreads, returns and interferes with the part still bound. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Of course electrons are waves, not balls. In 1994 Maciej Lewenstein, Philippe Balcou, Misha Ivanov, Anne L'Huillier and Paul Corkum turned the three-step picture into a quantum theory: the strong-field approximation. The returning wave packet interferes with the part of the electron that stayed bound, and that interference produces the emitted light. The theory reproduced the plateau, refined the cutoff to about 3.17 Up plus 1.32 times Ip, and gave the harmonics their phases. Those phases turn out to be the key to building attosecond pulses.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> M. Lewenstein et al., <em>Phys. Rev. A</em> 49, 2117 (1994)</p>
+<h4>SCENE 5 — Solving the Schrödinger equation ourselves (8:00–11:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Code editor briefly; then a wave function oscillating on a 1D grid, with outgoing waves absorbed at the edges. <strong>Simulation Visualization:</strong></p>
+<blockquote class="narration"><p>We can check all of this by solving the time-dependent Schrödinger equation directly, for a one-dimensional model atom with a hydrogen-like binding energy of 13.6 electron-volts, driven by a 10-cycle, 800-nanometre pulse at 1.5 × 10¹⁴ watts per square centimetre. It takes a few seconds on a laptop.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e05_hhg_spectrum.png" alt="HHG spectrum from the time-dependent Schrödinger equation" loading="lazy"><figcaption>HHG spectrum from the time-dependent Schrödinger equation</figcaption></figure></div>
+<blockquote class="narration"><p>Out comes the spectrum: a fast drop, then the plateau, then a sharp fall around the 27th to 30th harmonic, exactly where the three-step model (dashed line) and Lewenstein's correction put the cutoff. Fifty years after Franken's faint ultraviolet spot, these are the 27th and higher harmonics, falling off by ten orders of magnitude past the edge.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e05_hhg_gabor.png" alt="Time-frequency map: XUV bursts every half cycle, with classical arcs" loading="lazy"><figcaption>Time-frequency map: XUV bursts every half cycle, with classical arcs</figcaption></figure></div>
+<blockquote class="narration"><p>Now the real payoff. This map shows <em>when</em> each colour is emitted. The light comes in bursts, two per laser cycle, each lasting a fraction of a femtosecond. The cyan arcs are the classical three-step predictions. They sit right on top of the quantum bursts, so the napkin picture holds up.</p><p>One laser cycle at 800 nanometres lasts 2.67 femtoseconds, so each burst lasts only a few hundred attoseconds. Within each burst, higher frequencies arrive slightly later than lower ones, a property called the <em>attochirp</em>.</p></blockquote>
+<h4>SCENE 6 — Hook (11:00–12:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> The bursts zoomed in, with a stopwatch overlay counting in attoseconds. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>So in principle every intense laser hitting a gas was already producing attosecond flashes. The catch: nobody could see them. No detector is anywhere near fast enough. To prove the flashes exist, physicists had to invent entirely new kinds of stopwatches. Next time: catching the attosecond, and the 2023 Nobel Prize.</p></blockquote>
+<hr>
+<p><strong>Model &amp; Historical Scope Notes</strong></p>
+<ul><li>The 1D model overestimates some features compared with 3D atoms; the plateau and cutoff physics are robust.</li><li>Numerically computed cutoffs match Ip + 3.17 Up (~H27.1) for the 1D hydrogen-like target under these laser parameters.</li></ul></div>
+  </details>
+</section>
+
+<section class="episode" id="e6" aria-labelledby="e6-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 6</span><span class="ep-years">2001</span><span class="badge nobel">Nobel 2023</span></div>
+    <h2 id="e6-title">Catching the Attosecond</h2>
+    <p class="ep-role">Pierre Agostini, Ferenc Krausz, Anne L'Huillier</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E06_attosecond_pulses.mp4" controls preload="metadata" playsinline aria-label="Episode 6 full video"></video><figcaption>Full episode · 5:25 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>Filtering the plateau harmonics gives a train of attosecond pulses.</li><li>RABBITT (Agostini): interfering harmonics with a weak IR copy measures their relative phases, which proved the train is made of about 250-attosecond pulses.</li><li>Streaking (Krausz): the IR field acts as an ultrafast deflector for photoelectrons, so it can measure an <em>isolated</em> attosecond pulse and even photograph the light wave itself.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>5:25</dd>
+        <dt>Papers on screen</dt><dd>Paul et al. 2001 (Agostini group) · Hentschel et al. 2001 (Krausz group) · Nobel Committee scientific background 2023</dd>
+        <dt>Physics Model</dt><dd>Harmonic Fourier synthesis, RABBITT sideband interference &amp; streak traces</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e06_streaking.mp4" controls muted loop playsinline preload="metadata" aria-label="Attosecond streaking spectrogram (strong-field approximation)"></video><figcaption>Attosecond streaking spectrogram (strong-field approximation)</figcaption></figure><figure class="media"><img src="media/e06_pulse_train.png" alt="Attosecond pulse train from filtered plateau harmonics" loading="lazy"><figcaption>Attosecond pulse train from filtered plateau harmonics</figcaption></figure><figure class="media"><img src="media/e06_rabbitt.png" alt="RABBITT trace, attochirp, and reconstructed attosecond pulse" loading="lazy"><figcaption>RABBITT trace, attochirp, and reconstructed attosecond pulse</figcaption></figure><figure class="media"><img src="media/e06_streaking.png" alt="Attosecond streaking spectrogram (strong-field approximation)" loading="lazy"><figcaption>Attosecond streaking spectrogram (strong-field approximation)</figcaption></figure></div>
+  </div>
+  <details class="script" id="e6-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–1:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Scale bar zooming down: heartbeat (1 s) → camera flash (1 ms) → molecular vibration (femtoseconds) → electron motion (attoseconds). <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>An attosecond is a billionth of a billionth of a second. There are about as many attoseconds in one second as there have been seconds since the Big Bang. Electrons move on this timescale. To film them you need a flash shorter than their motion. In October 2023, three physicists received the Nobel Prize for making such flashes and proving they exist.</p></blockquote>
+<p class="cue"><strong>ON-SCREEN:</strong> Nobel Prize in Physics 2023: Pierre Agostini, Ferenc Krausz, Anne L'Huillier, "for experimental methods that generate attosecond pulses of light for the study of electron dynamics in matter"</p>
+<h4>SCENE 2 — From comb to train (1:00–3:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> A comb of evenly spaced spectral lines; summing their waves on screen gives a train of narrow spikes. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Here's the Fourier idea behind it. A set of evenly spaced frequencies that are locked in phase adds up to a train of short pulses: the more frequencies, the shorter each pulse. The harmonic plateau <em>is</em> such a comb, spanning dozens of electron-volts. If the harmonics are locked in phase, the light must be a train of attosecond spikes.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e06_pulse_train.png" alt="Attosecond pulse train from filtered plateau harmonics" loading="lazy"><figcaption>Attosecond pulse train from filtered plateau harmonics</figcaption></figure></div>
+<blockquote class="narration"><p>We can check this with our Schrödinger-equation result from Episode 5. Keep only the plateau harmonics and transform back to time: there are bursts twice per laser cycle, each a few hundred attoseconds long, locked to the laser field above them.</p><p>But a theory and a simulation don't prove anything. You need a measurement, and no electronic detector comes within a factor of a million of attosecond resolution.</p></blockquote>
+<h4>SCENE 3 — Agostini's stopwatch: RABBITT (3:30–7:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Photoelectron spectrum with harmonic peaks; adding a weak IR beam makes small "sideband" peaks appear between them, pulsing as the delay is scanned. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>The trick is to use the laser to measure itself. Shine the harmonics onto a gas so that they knock out photoelectrons, one peak per harmonic. Now add a weak copy of the infrared laser. An electron can absorb harmonic <em>q</em> plus one infrared photon, or harmonic <em>q</em> + 2 minus one infrared photon. Both routes lead to the same energy, a <em>sideband</em> between the harmonic peaks, so they interfere.</p><p>Scan the delay between the infrared and the harmonics, and each sideband oscillates twice per laser cycle. The timing of each oscillation encodes the phase difference between neighbouring harmonics. Measure all the phases, and you can rebuild the pulse.</p><p>In 2001 Pierre Agostini's group at Saclay, working with Harm Geert Muller, did exactly this. They called it RABBITT. The phases showed that the harmonics formed a train of pulses, each about 250 attoseconds long.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> P. M. Paul et al., <em>Science</em> 292, 1689 (2001)</p>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e06_rabbitt.png" alt="RABBITT trace, attochirp, and reconstructed attosecond pulse" loading="lazy"><figcaption>RABBITT trace, attochirp, and reconstructed attosecond pulse</figcaption></figure></div>
+<blockquote class="narration"><p>Left: a simulated RABBITT trace, with harmonics as steady bands and sidebands between them beating at twice the laser frequency. Middle: the emission times the sideband phases reveal. Higher harmonics are emitted later; that's the attochirp, coming from the <em>short</em> electron trajectories of the three-step model. Right: the reconstructed pulse. With perfectly flat phases these harmonics would give a 148-attosecond pulse; the real attochirp stretches it to about 180. Measuring and then compensating that chirp became a major theme of the field.</p></blockquote>
+<h4>SCENE 4 — Krausz's stopwatch: streaking (7:30–11:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> An old-fashioned streak camera: a time-varying voltage sweeps electrons across a screen. Then the same idea with the laser's electric field doing the sweeping. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>A pulse <em>train</em> is useful, but to film a single event you want <em>one</em> pulse. Ferenc Krausz's team in Vienna used a few-cycle laser pulse so short that only the single strongest half cycle produced cutoff harmonics. Filtering out the highest energies left one isolated attosecond pulse.</p><p>To measure it, they borrowed the idea of a streak camera. The attosecond pulse ionizes atoms while the infrared field is still oscillating. An electron born at a given instant gets an extra momentum kick that depends on the laser's vector potential at that instant. So the electron's final energy records <em>when</em> it was born. Scan the delay, and the electron energies trace out the laser field itself.</p><p>In 2001 Hentschel, Kienberger, Krausz and colleagues reported isolated pulses of about 650 attoseconds, measured this way: attosecond metrology.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> M. Hentschel et al., <em>Nature</em> 414, 509 (2001)</p>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e06_streaking.mp4" controls muted loop playsinline preload="metadata" aria-label="Attosecond streaking spectrogram (strong-field approximation)"></video><figcaption>Attosecond streaking spectrogram (strong-field approximation)</figcaption></figure></div>
+<blockquote class="narration"><p>Here's a streaking measurement simulated with the strong-field approximation. A 250-attosecond, 90-electron-volt pulse ionizes neon in a few-cycle infrared field. As the delay is scanned, the electron spectrum swings up and down, building up a spectrogram.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e06_streaking.png" alt="Attosecond streaking spectrogram (strong-field approximation)" loading="lazy"><figcaption>Attosecond streaking spectrogram (strong-field approximation)</figcaption></figure></div>
+<blockquote class="narration"><p>The finished trace follows the classical prediction, the dashed line, almost perfectly. We've literally drawn the oscillating electric field of light, cycle by cycle. The width and tilt of the trace encode the attosecond pulse's duration and chirp; retrieval algorithms extract them.</p></blockquote>
+<h4>SCENE 5 — Three laureates, one story (11:00–12:45)</h4>
+<p class="cue"><strong>VISUAL:</strong> Three portraits (licensed images only) and a timeline with their key contributions highlighted. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Anne L'Huillier's 1988 discovery of the plateau, and her decades of work understanding it, laid the foundation. Pierre Agostini, who discovered above-threshold ionization in 1979, measured the first attosecond pulse trains. Ferenc Krausz produced and measured isolated attosecond pulses. L'Huillier, at Lund University, became the fifth woman to win the Nobel Prize in Physics.</p><p>The chain we've followed is direct: lasers made nonlinear optics possible; chirped pulse amplification made the fields strong enough to tear atoms open; the returning electrons emit attosecond flashes.</p></blockquote>
+<h4>SCENE 6 — Hook (12:45–14:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> An electron leaving a neon atom; two stopwatches showing slightly different times. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>What can you do with an attosecond flash? You can ask questions that used to be meaningless, such as <em>how long does it take an electron to leave an atom?</em> And it turns out the light from HHG isn't just short: it's <em>quantum</em>. Final episode: faster, shorter, quantum.</p></blockquote>
+<hr>
+<p><strong>Model &amp; Historical Scope Notes</strong></p>
+<ul><li>The RABBITT panel uses classical short-trajectory emission times, not a full macroscopic simulation; it shows the principle, not the 2001 data.</li><li>Measurements correspond to Paul et al. (2001, ~250 as pulse trains via RABBITT) and Hentschel et al. (2001, isolated ~650 as pulses via streaking). Anne L'Huillier became the fifth woman Nobel laureate in Physics (2023).</li></ul></div>
+  </details>
+</section>
+
+<section class="episode" id="e7" aria-labelledby="e7-title">
+  <header class="ep-head">
+    <div class="ep-kicker"><span class="ep-num">Episode 7</span><span class="ep-years">2008–today</span></div>
+    <h2 id="e7-title">Faster, Shorter, Quantum</h2>
+    <p class="ep-role">trending breakthroughs; links attosecond science to quantum optics and quantum computing</p>
+  </header>
+  <figure class="episode-video"><video src="episodes/E07_frontiers.mp4" controls preload="metadata" playsinline aria-label="Episode 7 full video"></video><figcaption>Full episode · 3:53 · AI narration and original music · burned-in subtitles</figcaption></figure>
+  <div class="ep-grid">
+    <div class="ep-info">
+      <h3 class="label">Viewers should leave knowing</h3>
+      <ol><li>Attosecond pulses kept getting shorter (80 as in 2008, 43 as in 2017) and now time electron processes directly.</li><li>Photoemission is not instantaneous: there are measurable delays of tens of attoseconds.</li><li>HHG leaves the driving laser in a <em>quantum</em> state: optical Schrödinger-cat states, the same kind of resource used in photonic quantum computing.</li></ol>
+      <dl class="facts">
+        <dt>Runtime</dt><dd>3:53</dd>
+        <dt>Papers on screen</dt><dd>Goulielmakis et al. 2008 · Schultze et al. 2010 · Gaumnitz et al. 2017 · Lewenstein et al. 2021</dd>
+        <dt>Physics Model</dt><dd>Conditioned optical cat-state Wigner tomography &amp; Fock statistics</dd>
+      </dl>
+    </div>
+    <div class="gallery"><figure class="media"><video src="media/e07_cat_morph.mp4" controls muted loop playsinline preload="metadata" aria-label="The conditioned laser state morphing as δα grows from 0 to 3"></video><figcaption>The conditioned laser state morphing as δα grows from 0 to 3</figcaption></figure><figure class="media"><img src="media/e07_cat_photon_stats.png" alt="Photon-number distributions of the conditioned states" loading="lazy"><figcaption>Photon-number distributions of the conditioned states</figcaption></figure><figure class="media"><img src="media/e07_cat_wigner.png" alt="Wigner functions of the laser mode after conditioning on HHG" loading="lazy"><figcaption>Wigner functions of the laser mode after conditioning on HHG</figcaption></figure></div>
+  </div>
+  <details class="script" id="e7-script">
+    <summary>Full script: scenes, narration and simulation cues</summary>
+    <div class="script-body"><h4>SCENE 1 — Cold open (0:00–0:50)</h4>
+<p class="cue"><strong>VISUAL:</strong> Two electrons leave a neon atom "at the same moment", and a stopwatch shows one leaving about 20 attoseconds after the other. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>When light knocks an electron out of an atom, how long does it take? For most of the twentieth century the question didn't even make sense; it seemed instantaneous. With attosecond pulses, it became a measurement. And the answer was: not zero.</p></blockquote>
+<h4>SCENE 2 — The race to shorter pulses (0:50–3:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> A descending staircase chart of pulse durations: 650 as (2001) → 80 as (2008) → 43 as (2017). <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>After 2001 the record kept falling. In 2008 Eleftherios Goulielmakis and colleagues, in Krausz's group, produced isolated 80-attosecond pulses by driving HHG with a single-cycle laser. In 2017 Hans Jakob Wörner's group in Zurich used a mid-infrared driver, which raises Up because it grows with wavelength squared (the Keldysh map from Episode 4), to reach soft X-rays and measure 43-attosecond pulses.</p></blockquote>
+<p class="cue"><strong>PAPER CARDS:</strong> E. Goulielmakis et al., <em>Science</em> 320, 1614 (2008) · T. Gaumnitz et al., <em>Opt. Express</em> 25, 27506 (2017) <strong>VISUAL CALLBACK:</strong> <code>e04_keldysh_map.png</code> with the mid-IR star highlighted.</p>
+<h4>SCENE 3 — Delay in photoemission (3:30–5:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Streaking traces from two different electron shells, shifted slightly in time. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>In 2010 Martin Schultze and colleagues used attosecond streaking on neon. Electrons from two different orbitals were knocked out by the same pulse, but their streaking traces were shifted by about 20 attoseconds. Electrons from one shell left later than the other. That delay carries information about how the electron interacts with the rest of the atom on its way out. Theorists are still refining exactly what it means, which is a sign of a lively field.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> M. Schultze et al., <em>Science</em> 328, 1658 (2010) <strong>VISUAL CALLBACK:</strong> <code>e06_streaking.png</code>, now framed as "the measurement tool".</p>
+<h4>SCENE 4 — Applications today (5:30–7:00)</h4>
+<p class="cue"><strong>VISUAL:</strong> Montage: charge migration in molecules, electrons switching in semiconductors (petahertz electronics), attosecond X-ray free-electron lasers, medical diagnostics research. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Attosecond tools now follow charge moving through molecules, watch electrons switch in solids at petahertz rates, and have reached X-ray free-electron lasers. Krausz's group is even exploring whether ultrafast light can fingerprint molecules in blood for medical diagnostics.</p></blockquote>
+<p class="cue note"></p>
+<h4>SCENE 5 — The twist: HHG light is quantum (7:00–10:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> A laser drawn as a coherent state, a fuzzy blob in phase space. After HHG, the blob shifts slightly; then a "projection" splits the picture into two overlapping blobs with interference. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>For thirty years HHG was treated classically: an intense laser in, harmonics out. But each harmonic photon takes energy from the laser, so the laser itself must change. In 2021 Maciej Lewenstein, Paraskevas Tzallas and colleagues worked out what happens to the <em>quantum</em> state of the driving light.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><video src="media/e07_cat_morph.mp4" controls muted loop playsinline preload="metadata" aria-label="The conditioned laser state morphing as δα grows from 0 to 3"></video><figcaption>The conditioned laser state morphing as δα grows from 0 to 3</figcaption></figure></div>
+<blockquote class="narration"><p>Before HHG the laser is in a coherent state, about as classical as quantum light gets. HHG nudges its amplitude slightly. Now keep only the events in which harmonics were actually generated. That conditioning removes the "nothing happened" part, and what remains is a superposition of two coherent states: an optical Schrödinger-cat state. The experiment at FORTH in Crete measured the signature of this state.</p></blockquote>
+<p class="cue"><strong>PAPER CARD:</strong> M. Lewenstein et al., <em>Nat. Phys.</em> 17, 1104 (2021)</p>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e07_cat_wigner.png" alt="Wigner functions of the laser mode after conditioning on HHG" loading="lazy"><figcaption>Wigner functions of the laser mode after conditioning on HHG</figcaption></figure></div>
+<blockquote class="narration"><p>Here's the theory, plotted as a Wigner function, the quantum version of a phase-space map. On the left, the laser before HHG: a smooth, positive blob. Then the state after conditioning, for increasing shifts. Blue regions are <em>negative</em> values, which are impossible for any classical light. For small shifts the state looks like a single photon; for intermediate shifts it's a genuine two-component cat; for large shifts the vacuum overlap vanishes and the state becomes classical again.</p></blockquote>
+<p class="cue sim"><strong>Simulation Visualization:</strong></p>
+<div class="media-row"><figure class="media"><img src="media/e07_cat_photon_stats.png" alt="Photon-number distributions of the conditioned states" loading="lazy"><figcaption>Photon-number distributions of the conditioned states</figcaption></figure></div>
+<blockquote class="narration"><p>The fingerprint is in the photon statistics: the vacuum component has been carved out.</p></blockquote>
+<h4>SCENE 6 — Full circle (10:30–11:30)</h4>
+<p class="cue"><strong>VISUAL:</strong> Side by side: Franken's faint ultraviolet spot (1961) and a Wigner function with negativity (2021); a photonic quantum chip. <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Cat states of light are among the raw materials of photonic quantum computing. They're used to build error-protected qubits such as Gottesman–Kitaev–Preskill states. So the story that began with a faint spot on a photographic plate, and passed through optical tweezers, chirped pulse amplification and attosecond flashes, has arrived at the frontier of quantum technology.</p></blockquote>
+<h4>SCENE 7 — Close (11:30–12:00)</h4>
+<p class="cue sim"> <strong>NARRATION:</strong></p>
+<blockquote class="narration"><p>Two Nobel Prizes, sixty years, one idea: when light is intense enough, it doesn't just show us matter; it reshapes it. Thanks for watching <em>Faster Than Light Can Blink</em>.</p></blockquote>
+<hr>
+<p><strong>Model &amp; Historical Scope Notes</strong></p>
+<ul><li>The simulation shows the conditioned state |δα⟩ − ⟨0|δα⟩|0⟩ in the frame displaced by −α, following the structure described in the paper's abstract. It does not reproduce the paper's experimental parameters or the quantum-tomography data.</li><li>Current applications across molecular charge migration, petahertz electronics, XFEL sources, and ultrafast spectroscopy are summarized qualitatively.</li></ul></div>
+  </details>
+</section>
+
+  <section class="refs" id="papers" aria-labelledby="refs-title">
+    <h2 id="refs-title">Landmark papers</h2>
+    <ul class="legend">
+      <li><b>Historical &amp; Nobel Literature</b> — Landmark primary publications traced across Episodes 1–7</li>
+    </ul>
+    <div class="refs-body">
+<h3>Episode 1 — The Laser Lights the Fuse</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>T. H. Maiman, "Stimulated optical radiation in ruby", <em>Nature</em> <strong>187</strong>, 493 (1960)</td><td>First working laser; the intensity source behind everything that follows</td><td>Ref.</td></tr><tr><td>P. A. Franken, A. E. Hill, C. W. Peters, G. Weinreich, "Generation of optical harmonics", <em>Phys. Rev. Lett.</em> <strong>7</strong>, 118 (1961), doi:10.1103/PhysRevLett.7.118</td><td>First nonlinear-optics experiment: ruby light (694 nm) doubled to 347 nm in quartz</td><td>Ref.</td></tr><tr><td>J. A. Armstrong, N. Bloembergen, J. Ducuing, P. S. Pershan, "Interactions between light waves in a nonlinear dielectric", <em>Phys. Rev.</em> <strong>127</strong>, 1918 (1962), doi:10.1103/PhysRev.127.1918</td><td>Theory of nonlinear optics: coupled-wave equations, phase matching, and the proposal of quasi-phase matching</td><td>Ref.</td></tr></tbody></table></div>
+<h3>Episode 2 — Tweezers Made of Light (Nobel 2018, Ashkin)</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>A. Ashkin, "Acceleration and trapping of particles by radiation pressure", <em>Phys. Rev. Lett.</em> <strong>24</strong>, 156 (1970), doi:10.1103/PhysRevLett.24.156</td><td>Laser light pushes and traps micron-sized particles; introduces the gradient force</td><td>Ref.</td></tr><tr><td>A. Ashkin, J. M. Dziedzic, J. E. Bjorkholm, S. Chu, "Observation of a single-beam gradient force optical trap for dielectric particles", <em>Opt. Lett.</em> <strong>11</strong>, 288 (1986)</td><td>The optical tweezer: one tightly focused beam traps in 3D</td><td>Ref.</td></tr><tr><td>A. Ashkin, J. M. Dziedzic, "Optical trapping and manipulation of viruses and bacteria", <em>Science</em> <strong>235</strong>, 1517 (1987)</td><td>First use on living matter</td><td>Ref.</td></tr><tr><td>K. Svoboda, C. F. Schmidt, B. J. Schnapp, S. M. Block, "Direct observation of kinesin stepping by optical trapping interferometry", <em>Nature</em> <strong>365</strong>, 721 (1993)</td><td>Tweezers resolve 8-nm steps of a molecular motor, opening single-molecule biophysics</td><td>Ref.</td></tr></tbody></table></div>
+<h3>Episode 3 — Stretch, Amplify, Compress (Nobel 2018, Mourou &amp; Strickland)</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>E. B. Treacy, "Optical pulse compression with diffraction gratings", <em>IEEE J. Quantum Electron.</em> <strong>5</strong>, 454 (1969)</td><td>The grating-pair compressor that CPA relies on</td><td>Ref.</td></tr><tr><td>D. Strickland, G. Mourou, "Compression of amplified chirped optical pulses", <em>Opt. Commun.</em> <strong>56</strong>, 219 (1985) — corrected reprint of <em>Opt. Commun.</em> <strong>55</strong>, 447 (1985)</td><td>Chirped pulse amplification</td><td>Ref.</td></tr><tr><td>D. E. Spence, P. N. Kean, W. Sibbett, "60-fsec pulse generation from a self-mode-locked Ti:sapphire laser", <em>Opt. Lett.</em> <strong>16</strong>, 42 (1991)</td><td>Kerr-lens mode-locked Ti:sapphire, the workhorse oscillator for CPA systems</td><td>Ref.</td></tr><tr><td>M. D. Perry, G. Mourou, "Terawatt to petawatt subpicosecond lasers", <em>Science</em> <strong>264</strong>, 917 (1994)</td><td>Roadmap from terawatt to petawatt powers</td><td>Ref.</td></tr><tr><td>G. A. Mourou, T. Tajima, S. V. Bulanov, "Optics in the relativistic regime", <em>Rev. Mod. Phys.</em> <strong>78</strong>, 309 (2006)</td><td>Where CPA intensities lead: relativistic optics and laser–plasma acceleration</td><td>Ref.</td></tr></tbody></table></div>
+<h3>Episode 4 — When Light Tears Atoms Apart</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>L. V. Keldysh, "Ionization in the field of a strong electromagnetic wave", <em>Sov. Phys. JETP</em> <strong>20</strong>, 1307 (1965)</td><td>Unifies multiphoton and tunnelling ionization; the Keldysh parameter γ</td><td>Ref.</td></tr><tr><td>P. Agostini, F. Fabre, G. Mainfray, G. Petite, N. K. Rahman, "Free-free transitions following six-photon ionization of xenon atoms", <em>Phys. Rev. Lett.</em> <strong>42</strong>, 1127 (1979), doi:10.1103/PhysRevLett.42.1127</td><td>Discovery of above-threshold ionization (ATI)</td><td>Ref.</td></tr><tr><td>A. McPherson et al., "Studies of multiphoton production of vacuum-ultraviolet radiation in the rare gases", <em>J. Opt. Soc. Am. B</em> <strong>4</strong>, 595 (1987)</td><td>High-order harmonics from noble gases (KrF laser)</td><td>Ref.</td></tr><tr><td>M. Ferray, A. L'Huillier, X. F. Li, L. A. Lompré, G. Mainfray, C. Manus, "Multiple-harmonic conversion of 1064 nm radiation in rare gases", <em>J. Phys. B</em> <strong>21</strong>, L31 (1988), doi:10.1088/0953-4075/21/3/001</td><td>The <strong>plateau</strong>: harmonics up to the 33rd (32.2 nm) in argon at about 10¹³ W cm⁻²</td><td>Ref.</td></tr></tbody></table></div>
+<h3>Episode 5 — The Three-Step Model</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>J. L. Krause, K. J. Schafer, K. C. Kulander, "High-order harmonic generation from atoms and ions in the high intensity regime", <em>Phys. Rev. Lett.</em> <strong>68</strong>, 3535 (1992), doi:10.1103/PhysRevLett.68.3535</td><td>Numerical cutoff law, E_max ≈ Ip + 3 Up</td><td>Ref.</td></tr><tr><td>K. J. Schafer, B. Yang, L. F. DiMauro, K. C. Kulander, "Above threshold ionization beyond the high harmonic cutoff", <em>Phys. Rev. Lett.</em> <strong>70</strong>, 1599 (1993), doi:10.1103/PhysRevLett.70.1599</td><td>Rescattering picture</td><td>Ref.</td></tr><tr><td>P. B. Corkum, "Plasma perspective on strong field multiphoton ionization", <em>Phys. Rev. Lett.</em> <strong>71</strong>, 1994 (1993), doi:10.1103/PhysRevLett.71.1994</td><td>Classical three-step model, E_max = Ip + 3.17 Up</td><td>Ref.</td></tr><tr><td>M. Lewenstein, Ph. Balcou, M. Yu. Ivanov, A. L'Huillier, P. B. Corkum, "Theory of high-harmonic generation by low-frequency laser fields", <em>Phys. Rev. A</em> <strong>49</strong>, 2117 (1994), doi:10.1103/PhysRevA.49.2117</td><td>Quantum (strong-field approximation) theory of HHG</td><td>Ref.</td></tr></tbody></table></div>
+<h3>Episode 6 — Catching the Attosecond (Nobel 2023)</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>P. M. Paul, E. S. Toma, P. Breger, G. Mullot, F. Augé, Ph. Balcou, H. G. Muller, P. Agostini, "Observation of a train of attosecond pulses from high harmonic generation", <em>Science</em> <strong>292</strong>, 1689 (2001)</td><td>Train of about 250-as pulses measured by RABBITT (Agostini)</td><td>Ref.</td></tr><tr><td>M. Hentschel, R. Kienberger, Ch. Spielmann, G. A. Reider, N. Milosevic, T. Brabec, P. Corkum, U. Heinzmann, M. Drescher, F. Krausz, "Attosecond metrology", <em>Nature</em> <strong>414</strong>, 509 (2001)</td><td>Isolated sub-femtosecond (about 650 as) pulses measured by streaking (Krausz)</td><td>Ref.</td></tr><tr><td>Nobel Committee for Physics, <em>Scientific background to the Nobel Prize in Physics 2023</em></td><td>Authoritative summary, with references</td><td>Nobel Archive · <a href="https://www.nobelprize.org/prizes/physics/2023/advanced-information/">https://www.nobelprize.org/prizes/physics/2023/advanced-information/</a></td></tr></tbody></table></div>
+<h3>Episode 7 — Faster, Shorter, Quantum</h3>
+<div class="table-wrap"><table><thead><tr><th>Paper</th><th>Why it matters</th><th></th></tr></thead><tbody><tr><td>E. Goulielmakis et al., "Single-cycle nonlinear optics", <em>Science</em> <strong>320</strong>, 1614 (2008)</td><td>Isolated 80-as pulses</td><td>Ref.</td></tr><tr><td>M. Schultze et al., "Delay in photoemission", <em>Science</em> <strong>328</strong>, 1658 (2010)</td><td>About 20-as delay between photoemission from different orbitals of neon</td><td>Ref.</td></tr><tr><td>T. Gaumnitz et al., "Streaking of 43-attosecond soft-X-ray pulses generated by a passively CEP-stable mid-infrared driver", <em>Opt. Express</em> <strong>25</strong>, 27506 (2017), doi:10.1364/OE.25.027506</td><td>43-as pulses, a record for a table-top source</td><td>Ref.</td></tr><tr><td>M. Lewenstein, M. F. Ciappina, E. Pisanty, J. Rivera-Dean, P. Stammer, Th. Lamprou, P. Tzallas, "Generation of optical Schrödinger cat states in intense laser–matter interactions", <em>Nat. Phys.</em> <strong>17</strong>, 1104 (2021), doi:10.1038/s41567-021-01317-w</td><td>Conditioning on HHG leaves the driving laser in a cat state: attosecond science meets quantum optics</td><td>Ref.</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="run" id="run" aria-labelledby="run-title">
+    <h2 id="run-title">About the Numerical Models</h2>
+    <p>Every figure and animation on this page comes from first-principles numerical solvers spanning coupled-wave equations,
+      Rayleigh-regime trapping forces with Langevin dynamics, Fourier pulse compression, classical three-step trajectories, a 1D time-dependent Schrödinger
+      equation, strong-field-approximation streaking, and Fock-space Wigner functions. They illustrate the governing physics and scaling laws
+      rather than reproducing raw experimental apparatus datasets.</p>
+    <p>Benchmarks verified across models: maximum classical return energy 3.173 U<sub>p</sub>; simple-man limits of 2.00 U<sub>p</sub> and 10.0 U<sub>p</sub>; optical trap stiffness convergence within 3%;
+      TDSE harmonic cutoff alignment with I<sub>p</sub> + 3.17 U<sub>p</sub>; single-photon Wigner origin negativity −1/π.</p>
+  </section>
+
+  <footer><strong>Photonization · Research Stories</strong> — <em>Attosecond Science - 1: Faster Than Light Can Blink</em> · Narration: Kokoro TTS (Apache-2.0) · Soundtrack: original CC0 compositions · <a href="../#research-stories">Back to Photonization Hub</a></footer>
+</div>
+</body>
+</html>

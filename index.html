@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Photonization — Ultrafast Optics, 3D Simulators &amp; Video Explainers</title>
-<meta name="description" content="Official Photonization hub: interactive Three.js 3D femtosecond interferometer simulations, optical wave physics explainers, and series guides.">
+<title>Photonization — Photonics Fundamentals &amp; Research Stories</title>
+<meta name="description" content="Official Photonization hub: Photonics Fundamentals interactive Three.js 3D interferometer simulators and videos, plus Research Stories on attosecond science from the first laser to the 2023 Nobel Prize.">
 <link rel="icon" type="image/png" href="assets/photonization_icon.png">
 <style>
 :root{
   --bg:#04060b;--bg2:#070c17;--glass:rgba(10,16,30,.72);--glass2:rgba(14,22,40,.84);
   --edge:rgba(130,190,255,.18);--edge-hi:rgba(89,214,255,.48);
   --text:#ecf3ff;--muted:#9cb0ca;--dim:#647894;
-  --red:#ff2f5f;--pink:#ff4d78;--arm1:#ff4fd8;--arm2:#ffa23a;--cyan:#59d6ff;--good:#3ee6a8;
+  --red:#ff2f5f;--pink:#ff4d78;--arm1:#ff4fd8;--arm2:#ffa23a;--cyan:#59d6ff;--violet:#a99cff;--good:#3ee6a8;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -22,7 +22,7 @@ body{
   background:
     radial-gradient(960px 520px at 12% -6%,rgba(255,47,95,.13),transparent 62%),
     radial-gradient(920px 580px at 92% 4%,rgba(89,214,255,.12),transparent 60%),
-    radial-gradient(760px 540px at 52% 104%,rgba(255,162,58,.08),transparent 60%),
+    radial-gradient(760px 540px at 52% 104%,rgba(169,156,255,.10),transparent 60%),
     var(--bg);
 }
 #bgc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;z-index:0}
@@ -31,7 +31,7 @@ body{
 .topbar{
   position:sticky;top:0;z-index:30;
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-  background:rgba(4,6,11,.78);
+  background:rgba(4,6,11,.82);
   border-bottom:1px solid rgba(130,190,255,.14);
 }
 .topbar-inner{
@@ -42,11 +42,18 @@ body{
 .brand img{width:34px;height:34px;border-radius:8px;display:block}
 .brand-name{font-family:'Bahnschrift','Segoe UI',sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:#f3f8ff}
 .navlinks{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.navlinks a{
-  text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;
-  transition:color .2s,background .2s;
+.navlinks a,.navlinks button.navtab{
+  appearance:none;border:1px solid transparent;background:transparent;cursor:pointer;
+  text-decoration:none;color:var(--muted);font:600 13px/1 Inter,"Segoe UI",sans-serif;padding:8px 13px;border-radius:999px;
+  transition:color .2s,background .2s,border-color .2s;
 }
-.navlinks a:hover,.navlinks a:focus-visible{color:#fff;background:rgba(89,214,255,.11);outline:none}
+.navlinks a:hover,.navlinks a:focus-visible,.navlinks button.navtab:hover,.navlinks button.navtab:focus-visible{
+  color:#fff;background:rgba(89,214,255,.11);outline:none;
+}
+.navlinks button.navtab.active{
+  color:#fff;background:linear-gradient(135deg,rgba(89,214,255,.22),rgba(169,156,255,.20));
+  border-color:rgba(89,214,255,.45);
+}
 .nav-ctas{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:600;
@@ -60,6 +67,11 @@ body{
   border-color:rgba(89,214,255,.48);color:#fff;box-shadow:0 6px 24px rgba(89,214,255,.14);
 }
 .btn.primary:hover{box-shadow:0 8px 30px rgba(89,214,255,.26);border-color:#90e6ff}
+.btn.violet{
+  background:linear-gradient(135deg,rgba(169,156,255,.22),rgba(255,77,120,.16));
+  border-color:rgba(169,156,255,.48);color:#fff;
+}
+.btn.violet:hover{border-color:#c6bcff;box-shadow:0 8px 28px rgba(169,156,255,.24)}
 .btn.yt{
   background:rgba(255,47,95,.14);border-color:rgba(255,77,120,.42);color:#ffd7e1;
 }
@@ -67,23 +79,23 @@ body{
 
 main{
   position:relative;z-index:1;max-width:1240px;margin:0 auto;
-  padding:42px max(24px,env(safe-area-inset-left,0px)) 72px max(24px,env(safe-area-inset-right,0px));
+  padding:36px max(24px,env(safe-area-inset-left,0px)) 72px max(24px,env(safe-area-inset-right,0px));
 }
 
 /* Hero Section */
 .hero{
-  display:grid;grid-template-columns:1.35fr .95fr;gap:28px;align-items:center;
-  padding:32px;border-radius:22px;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;
+  padding:30px;border-radius:22px;
   background:linear-gradient(145deg,rgba(11,18,34,.82),rgba(6,10,20,.72));
   border:1px solid rgba(130,190,255,.22);
   box-shadow:0 20px 60px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter:blur(16px);margin-bottom:44px;
+  backdrop-filter:blur(16px);margin-bottom:26px;
 }
 .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
 .chip{width:22px;height:11px;background:linear-gradient(90deg,var(--cyan),#9fe6ff);transform:skewX(-24deg);border-radius:2px;box-shadow:0 0 14px rgba(89,214,255,.65)}
 .eyebrow span{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-weight:700}
-h1{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:clamp(34px,4.8vw,58px);font-weight:700;letter-spacing:.04em;margin:0 0 10px;line-height:1.0}
-h1 .grad{background:linear-gradient(90deg,#ffffff 0%,#bfe9ff 52%,#ff9bb4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:clamp(34px,4.8vw,56px);font-weight:700;letter-spacing:.04em;margin:0 0 10px;line-height:1.0}
+h1 .grad{background:linear-gradient(90deg,#ffffff 0%,#bfe9ff 50%,#ff9bb4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rule{height:3px;width:min(420px,100%);margin:12px 0 16px;background:linear-gradient(90deg,var(--pink),var(--cyan) 62%,transparent);border-radius:2px}
 .lead{font-size:15.5px;line-height:1.62;color:#c9d7ea;margin:0 0 18px;max-width:680px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
@@ -91,30 +103,60 @@ h1 .grad{background:linear-gradient(90deg,#ffffff 0%,#bfe9ff 52%,#ff9bb4 100%);-
 .meta span{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.11);color:var(--muted);background:rgba(255,255,255,.03)}
 
 .hero-hub{
-  display:grid;gap:12px;padding:20px;border-radius:16px;
+  display:grid;gap:11px;padding:18px;border-radius:16px;
   background:rgba(5,9,18,.78);border:1px solid rgba(130,190,255,.18);
 }
-.hub-head{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
-.hub-head img{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(89,214,255,.4)}
+.hub-head{display:flex;align-items:center;gap:14px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.08)}
+.hub-head img{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(89,214,255,.4)}
 .hub-title{font-weight:700;font-size:16px;color:#fff}
 .hub-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
 .hub-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:10px 12px;border-radius:11px;text-decoration:none;color:var(--text);
   background:rgba(16,25,44,.55);border:1px solid rgba(130,190,255,.12);
-  transition:border-color .2s,background .2s,transform .2s;
+  transition:border-color .2s,background .2s,transform .2s;cursor:pointer;
 }
 .hub-row:hover{border-color:rgba(89,214,255,.45);background:rgba(22,36,64,.82);transform:translateX(2px)}
 .hub-row strong{display:block;font-size:13.5px}
 .hub-row small{display:block;font-size:12px;color:var(--muted)}
 .pill-go{font-size:12px;font-weight:700;color:var(--cyan);white-space:nowrap}
+.hub-row.rs .pill-go{color:var(--violet)}
+.hub-row.rs:hover{border-color:rgba(169,156,255,.52)}
+
+/* Primary Series Tab Bar */
+.main-tabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 36px;
+}
+.main-tab{
+  appearance:none;text-align:left;cursor:pointer;padding:16px 20px;border-radius:16px;
+  background:rgba(10,16,30,.72);border:1px solid var(--edge);color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  transition:border-color .2s,background .2s,transform .2s,box-shadow .2s;
+}
+.main-tab:hover{transform:translateY(-2px);border-color:var(--edge-hi);color:#fff}
+.main-tab .t-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:4px}
+.main-tab[data-main-tab="research"] .t-k{color:var(--violet)}
+.main-tab .t-name{font-family:'Bahnschrift','Segoe UI',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:3px}
+.main-tab .t-sub{font-size:12.5px;color:var(--muted)}
+.main-tab .t-badge{font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(130,190,255,.25);color:#d7e7ff;white-space:nowrap}
+.main-tab.active{
+  background:linear-gradient(135deg,rgba(89,214,255,.16),rgba(14,22,40,.92));
+  border-color:var(--cyan);box-shadow:0 12px 34px rgba(89,214,255,.16);color:#fff;
+}
+.main-tab.active[data-main-tab="research"]{
+  background:linear-gradient(135deg,rgba(169,156,255,.20),rgba(255,47,95,.12) 60%,rgba(14,22,40,.92));
+  border-color:var(--violet);box-shadow:0 12px 34px rgba(169,156,255,.18);
+}
+.tabpanel.hidden{display:none}
 
 /* Section Headers */
-.sec{margin-top:52px}
+.sec{margin-top:42px}
+.sec:first-child{margin-top:0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .sec-k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:4px}
+.sec-k.rs{color:var(--violet)}
 .sec-head h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.01em}
-.sec-desc{margin:4px 0 0;font-size:14px;color:var(--muted);max-width:700px}
+.sec-desc{margin:4px 0 0;font-size:14px;color:var(--muted);max-width:740px}
 
 /* Category Filter Bar */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
@@ -129,7 +171,7 @@ h1 .grad{background:linear-gradient(90deg,#ffffff 0%,#bfe9ff 52%,#ff9bb4 100%);-
   border-color:var(--cyan);color:#fff;box-shadow:0 0 18px rgba(89,214,255,.18);
 }
 
-/* Simulator Cards Grid */
+/* Simulator & Research Story Cards Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));gap:18px}
 article.card{
   position:relative;display:flex;flex-direction:column;background:var(--glass);
@@ -138,23 +180,52 @@ article.card{
   box-shadow:0 10px 40px rgba(0,0,0,.45);transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 article.card:hover{transform:translateY(-3px);border-color:rgba(89,214,255,.48);box-shadow:0 16px 50px rgba(0,0,0,.58),0 0 28px rgba(89,214,255,.14)}
+article.card.rs-card:hover{border-color:rgba(169,156,255,.55);box-shadow:0 16px 50px rgba(0,0,0,.58),0 0 28px rgba(169,156,255,.16)}
 article.card.hidden{display:none}
 .fig-link{display:block;text-decoration:none}
 .fig{height:150px;background:linear-gradient(180deg,rgba(0,0,0,.38),rgba(0,0,0,.14));border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
 .fig svg{width:100%;height:100%}
+.fig.plate{height:195px;background:#f4f5fa;padding:8px}
+.fig.plate img{width:100%;height:100%;object-fit:contain;display:block;border-radius:6px}
 .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .num{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.rs-card .num{color:#c4b9ff}
 .cat-badge{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(89,214,255,.10);border:1px solid rgba(89,214,255,.26);color:#b7ecff}
-.card h3{margin:0;font-size:19.5px;font-weight:650;letter-spacing:-.01em}
+.cat-badge.nobel{background:rgba(169,156,255,.18);border-color:rgba(169,156,255,.48);color:#e4dfff}
+.card h3{margin:0;font-size:19px;font-weight:650;letter-spacing:-.01em}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{color:var(--cyan)}
+.rs-card h3 a:hover{color:var(--violet)}
 .card p{margin:0;font-size:13.5px;line-height:1.55;color:#bcc9dc}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .tags span{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.09);color:var(--muted)}
 .tags span.m{border-color:rgba(89,214,255,.35);color:#bfe9ff}
 .card-actions{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
 .card-actions .btn{flex:1 1 auto;justify-content:center;padding:8px 11px;font-size:12.5px}
+
+/* Wavelength Spectrum Arc (Research Stories) */
+.story-hero{
+  padding:22px 24px;border-radius:18px;margin-bottom:22px;
+  background:linear-gradient(135deg,rgba(22,19,48,.86),rgba(11,18,34,.82) 55%,rgba(255,47,95,.12));
+  border:1px solid rgba(169,156,255,.34);
+}
+.story-hero h2{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.story-hero p{margin:0 0 14px;color:#cbd7ea;font-size:14px;max-width:820px;line-height:1.58}
+.ruler-band{
+  height:12px;border-radius:999px;margin:10px 0 8px;
+  background:linear-gradient(90deg,#a1191b 0%,#e5352b 12%,#f39a2a 24%,#47b04b 40%,#2f7fd6 54%,#7b2fbf 74%,#321e66 100%);
+  box-shadow:0 0 20px rgba(169,156,255,.22);
+}
+.ruler-labels{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--muted)}
+.ruler-labels b{color:#fff}
+.story-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+
+.inline-vid{margin-top:8px;border:1px solid rgba(130,190,255,.16);border-radius:10px;background:rgba(5,9,18,.72)}
+.inline-vid summary{cursor:pointer;padding:8px 11px;font-size:12px;font-weight:600;color:#d7e7ff;list-style:none}
+.inline-vid summary::-webkit-details-marker{display:none}
+.inline-vid[open] summary{border-bottom:1px solid rgba(130,190,255,.12);color:var(--violet)}
+.inline-vid video{display:block;width:100%;border-radius:0 0 9px 9px;background:#04060b}
 
 /* Video Library Table/Cards */
 .playlist-banner{
@@ -188,6 +259,7 @@ article.card.hidden{display:none}
 .phys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px}
 .phys-card{padding:16px 18px;border-radius:14px;background:rgba(8,13,24,.75);border:1px solid rgba(130,190,255,.14)}
 .phys-card h4{margin:0 0 6px;font-size:14px;color:var(--cyan)}
+.phys-card.rs h4{color:var(--violet)}
 .phys-card p{margin:0;font-size:12.5px;line-height:1.55;color:#b2c2d9}
 
 footer{
@@ -211,6 +283,7 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;padding:24px}
+  .main-tabs{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   .topbar{position:static}
@@ -219,7 +292,7 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
   main{padding:28px max(16px,env(safe-area-inset-left,0px)) 48px max(16px,env(safe-area-inset-right,0px))}
   .grid,.vid-grid{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){#bgc{display:none}article.card,.btn,.hub-row{transition:none}}
+@media (prefers-reduced-motion:reduce){#bgc{display:none}article.card,.btn,.hub-row,.main-tab{transition:none}}
 </style>
 </head>
 <body>
@@ -231,10 +304,11 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
       <img src="assets/photonization_icon.png" alt="Photonization icon" width="34" height="34">
       <span class="brand-name">Photonization</span>
     </a>
-    <nav class="navlinks" aria-label="Site sections">
-      <a href="#simulators">3D Simulators</a>
-      <a href="#videos">Video Series</a>
-      <a href="#physics">Physics Notes</a>
+    <nav class="navlinks" aria-label="Primary website sections">
+      <button class="navtab active" type="button" data-main-tab="fundamentals">Photonics Fundamentals</button>
+      <button class="navtab" type="button" data-main-tab="research">Research Stories</button>
+      <a href="#simulators" data-jump-tab="fundamentals">3D Simulators</a>
+      <a href="attosecond/">Attosecond Archive</a>
     </nav>
     <div class="nav-ctas">
       <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">YouTube @Photonization ↗</a>
@@ -246,356 +320,619 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
   <!-- HERO PORTAL -->
   <section class="hero" aria-label="Photonization overview">
     <div>
-      <div class="eyebrow"><span class="chip"></span><span>Ultrafast Optics &amp; Visual Wave Physics</span></div>
+      <div class="eyebrow"><span class="chip"></span><span>Ultrafast Optics, Simulators &amp; Physics Stories</span></div>
       <h1><span class="grad">PHOTONIZATION</span></h1>
       <div class="rule"></div>
-      <p class="lead">Interactive Three.js 3D optical simulations and synchronized video explainers exploring how femtosecond laser wave packets split, delay, disperse, and interfere inside real instruments.</p>
+      <p class="lead">Interactive Three.js 3D optical simulations and visual science documentaries — split across <strong>Photonics Fundamentals</strong> (hands-on interferometer simulators and video explainers) and <strong>Research Stories</strong> (narrative physics journeys from the first ruby laser to Nobel Prize attosecond science).</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#simulators">Launch 3D Simulators ↓</a>
-        <a class="btn yt" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">Watch 7-Part Playlist ↗</a>
-        <a class="btn" href="#videos">Browse Video Series ↓</a>
+        <button class="btn primary" type="button" data-open-tab="fundamentals">Photonics Fundamentals ↓</button>
+        <button class="btn violet" type="button" data-open-tab="research">Research Stories · Attosecond ↓</button>
+        <a class="btn yt" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">Interferometry Playlist ↗</a>
       </div>
       <div class="meta">
-        <span>7 Interactive 3D WebGL Modules</span>
-        <span>Works Offline · Embedded three.js r128</span>
-        <span>Synchronized 4K Explainers</span>
-        <span>Real Sellmeier Dispersion Models</span>
+        <span>7 Interactive 3D WebGL Simulators</span>
+        <span>7-Part Interferometry Series</span>
+        <span>7-Part Attosecond Research Story</span>
+        <span>Works Offline · Zero Tracking</span>
       </div>
     </div>
 
-    <div class="hero-hub" aria-label="Quick category directory">
+    <div class="hero-hub" aria-label="Series &amp; section switcher">
       <div class="hub-head">
-        <img src="assets/photonization_avatar.png" alt="Photonization emblem" width="56" height="56">
+        <img src="assets/photonization_avatar.png" alt="Photonization emblem" width="54" height="54">
         <div>
-          <div class="hub-title">Channel &amp; Series Directory</div>
-          <div class="hub-sub">Direct access across Interactive Sims &amp; YouTube</div>
+          <div class="hub-title">Collections Directory</div>
+          <div class="hub-sub">Switch directly between Fundamentals &amp; Research Stories</div>
         </div>
       </div>
-      <a class="hub-row" href="#simulators">
-        <div><strong>Interactive 3D Optics Lab</strong><small>Episodes 00–06 categorized by interferometer architecture</small></div>
-        <span class="pill-go">7 Sims ↓</span>
+      <a class="hub-row" href="#photonics-fundamentals" data-jump-tab="fundamentals">
+        <div><strong>Photonics Fundamentals</strong><small>7 Interactive 3D Interferometer Simulators &amp; 4K Video Explainers</small></div>
+        <span class="pill-go">Open Tab →</span>
+      </a>
+      <a class="hub-row rs" href="#research-stories" data-jump-tab="research">
+        <div><strong>Research Stories · Attosecond Science - 1</strong><small>Faster Than Light Can Blink (1960 Laser → 2018 &amp; 2023 Nobels)</small></div>
+        <span class="pill-go">Open Tab →</span>
       </a>
       <a class="hub-row" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">
-        <div><strong>Femtosecond Interferometry Playlist</strong><small>Complete 7-part explained video series on YouTube</small></div>
-        <span class="pill-go">Play All ↗</span>
+        <div><strong>Femtosecond Interferometry Playlist</strong><small>Watch all 7 episodes in sequence (1/7 → 7/7) on YouTube</small></div>
+        <span class="pill-go">YouTube ↗</span>
       </a>
-      <a class="hub-row" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">
-        <div><strong>YouTube Channel · @Photonization</strong><small>Ultrafast optics, lasers &amp; photonics explainers</small></div>
-        <span class="pill-go">Channel ↗</span>
-      </a>
-      <a class="hub-row" href="#physics">
-        <div><strong>Numerical &amp; Physical Models</strong><small>Sellmeier dispersion, wave packets &amp; interferometer scaling</small></div>
-        <span class="pill-go">Physics ↓</span>
+      <a class="hub-row rs" href="attosecond/">
+        <div><strong>Attosecond Story &amp; Simulation Archive</strong><small>All 7 narrated episodes, plates, scripts &amp; landmark papers</small></div>
+        <span class="pill-go">Full Page →</span>
       </a>
     </div>
   </section>
 
-  <!-- CATEGORY 1: INTERACTIVE 3D SIMULATORS -->
-  <section id="simulators" class="sec">
-    <div class="sec-head">
+  <!-- PRIMARY SECTION TABS -->
+  <div class="main-tabs" role="tablist" aria-label="Main collections">
+    <button class="main-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-fundamentals" data-main-tab="fundamentals">
       <div>
-        <div class="sec-k">Category 01 · Interactive WebGL Simulations</div>
-        <h2>3D Femtosecond Interferometer Lab</h2>
-        <p class="sec-desc">Filter by interferometer category. Drag to orbit, scroll to zoom, press Space to pause, and test real dispersion, fringe visibility, and phase delays live.</p>
+        <div class="t-k">Tab 01 · Interactive Instruments &amp; Videos</div>
+        <div class="t-name">Photonics Fundamentals</div>
+        <div class="t-sub">7 Three.js 3D Interferometer Labs + Femtosecond Interferometry 7-Part Video Series</div>
       </div>
-    </div>
-
-    <div class="filters" role="tablist" aria-label="Filter simulators by optics category">
-      <button class="fbtn active" type="button" data-filter="all">All Modules (7)</button>
-      <button class="fbtn" type="button" data-filter="two-beam">Two-Beam Splitting (3)</button>
-      <button class="fbtn" type="button" data-filter="resonator">Resonators &amp; Multi-Beam (1)</button>
-      <button class="fbtn" type="button" data-filter="common-path">Sagnac &amp; Common-Path (2)</button>
-      <button class="fbtn" type="button" data-filter="fiber">Optical Fiber (1)</button>
-    </div>
-
-    <div class="grid" id="sim-grid">
-
-      <article class="card" data-cat="two-beam">
-        <a class="fig-link" href="00_interferometer_fundamentals.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Split, delay and recombine schematic">
-            <defs><filter id="gl" filterUnits="userSpaceOnUse" x="-10" y="-10" width="240" height="130"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <rect class="box" x="8" y="30" width="26" height="14" rx="2"/><path class="beam" d="M34 37 H62"/>
-            <path class="a1" d="M62 37 H150 V80"/><path class="a2" d="M62 37 V80 H90 V96 H110 V80 H150"/>
-            <rect class="bs" x="56" y="31" width="12" height="12"/><rect class="bs" x="144" y="74" width="12" height="12"/>
-            <path class="beam" d="M156 80 H196"/><path class="cy" d="M150 86 V102"/><circle class="det" cx="202" cy="80" r="6"/>
-            <path d="M92 99 H108" stroke="#ffa23a" stroke-width="1" opacity=".6"/><text class="txt" x="94" y="108">τ</text>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">00 · Fundamentals (1/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
-          <h3><a href="00_interferometer_fundamentals.html">Interferometer Fundamentals</a></h3>
-          <p>Split one 20 fs pulse, delay a copy, recombine. Field superposition I = I₁ + I₂ + 2√(I₁I₂)|γ|cos ω₀τ, fringe visibility, energy conservation, and why chirp is invisible to linear interferometry.</p>
-          <div class="tags"><span>coherence γ(τ)</span><span>Wiener–Khinchin</span><span>chirp invariance</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="00_interferometer_fundamentals.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/eppsmeGRR5w" target="_blank" rel="noopener">Watch 1/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="two-beam">
-        <a class="fig-link" href="01_mach_zehnder_interferometer.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Mach–Zehnder schematic with sample">
-            <rect class="box" x="6" y="22" width="24" height="14" rx="2"/><path class="beam" d="M30 29 H52"/>
-            <path class="a1" d="M52 29 H160 V86"/><path class="a2" d="M52 29 V86 H160"/>
-            <rect class="bs" x="46" y="23" width="12" height="12"/><rect class="bs" x="154" y="80" width="12" height="12"/>
-            <line class="mir" x1="155" y1="24" x2="165" y2="34"/><line class="mir" x1="47" y1="81" x2="57" y2="91"/>
-            <rect x="96" y="21" width="12" height="16" fill="rgba(159,216,255,.22)" stroke="#8fe6ff" stroke-width="1"/>
-            <path class="beam" d="M166 86 H200"/><path class="cy" d="M160 92 V106"/><circle class="det" cx="205" cy="86" r="6"/>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">01 · Separate Arms (2/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
-          <h3><a href="01_mach_zehnder_interferometer.html">Mach–Zehnder Interferometer</a></h3>
-          <p>Complementary outputs, spatial tilt fringes Λ = λ/2θ, and how a fused silica sample separates carrier phase delay from envelope group delay (Sellmeier dispersion).</p>
-          <div class="tags"><span>n vs n<sub>g</sub></span><span>Sellmeier SiO₂</span><span>dark port</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="01_mach_zehnder_interferometer.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/ScRewRqokyk" target="_blank" rel="noopener">Watch 2/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="two-beam">
-        <a class="fig-link" href="02_michelson_interferometer.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Michelson schematic">
-            <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H96"/>
-            <path class="a1" d="M96 55 H180"/><path class="a2" d="M96 55 V12"/><path class="beam" d="M96 55 V98"/>
-            <rect class="bs" x="90" y="49" width="12" height="12"/><line class="mir" x1="182" y1="45" x2="182" y2="65"/><line class="mir" x1="86" y1="10" x2="106" y2="10"/>
-            <path d="M112 10 h16" stroke="#ffa23a" stroke-width="1" opacity=".7"/><text class="txt" x="114" y="20">d</text>
-            <circle class="det" cx="96" cy="102" r="6"/><text class="txt" x="140" y="96">FTIR · Twyman–Green</text>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">02 · Out &amp; Back (3/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
-          <h3><a href="02_michelson_interferometer.html">Michelson Interferometer</a></h3>
-          <p>Double pass delay τ = 2d/c, flat mirrors, tilt-insensitive retroreflectors with separated return beams, Fourier-transform spectroscopy, and Twyman–Green surface testing.</p>
-          <div class="tags"><span class="m">3 configurations</span><span>FT spectroscopy</span><span>Twyman–Green</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="02_michelson_interferometer.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/0PGpg_C2exk" target="_blank" rel="noopener">Watch 3/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="resonator">
-        <a class="fig-link" href="03_fabry_perot_interferometer.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Fabry–Pérot schematic with multiple reflections">
-            <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H78"/>
-            <line class="mir" x1="80" y1="20" x2="80" y2="90"/><line class="mir" x1="140" y1="20" x2="140" y2="90"/>
-            <path class="a1" d="M80 55 L140 48 L80 41 L140 34 L80 27" opacity=".9"/>
-            <path class="beam" d="M140 55 H200" opacity="1"/><path class="beam" d="M140 62 H186" opacity=".55"/><path class="beam" d="M140 69 H172" opacity=".3"/><path class="beam" d="M140 76 H160" opacity=".15"/>
-            <text class="txt" x="92" y="104">ring-down · finesse</text>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">03 · Cavity Optics (4/7)</span><span class="cat-badge">Resonators &amp; Multi-Beam</span></div>
-          <h3><a href="03_fabry_perot_interferometer.html">Fabry–Pérot Interferometer</a></h3>
-          <p>Multiple-beam ring-down pulse trains, Airy comb resonance &amp; finesse, Fizeau fringes of equal thickness, and Gires–Tournois all-pass mirrors for dispersion control.</p>
-          <div class="tags"><span class="m">3 configurations</span><span>Airy · finesse</span><span>GTI dispersion</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="03_fabry_perot_interferometer.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/TBaUn0othuA" target="_blank" rel="noopener">Watch 4/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="common-path">
-        <a class="fig-link" href="04_sagnac_interferometer.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Sagnac loop schematic">
-            <rect class="box" x="6" y="18" width="24" height="14" rx="2"/><path class="beam" d="M30 25 H70"/>
-            <path class="a1" d="M70 25 H170 V92 H70 Z"/><path class="a2" d="M74 29 H166 V88 H74 Z" opacity=".75"/>
-            <rect class="bs" x="64" y="19" width="12" height="12"/>
-            <path d="M100 58 a20 20 0 1 1 20 20" stroke="#59d6ff" stroke-width="1.6" fill="none" filter="url(#gl)"/><path d="M118 74 l4 5 l-6 1" stroke="#59d6ff" stroke-width="1.6" fill="none"/><text class="txt" x="132" y="62">Ω</text>
-            <path class="beam" d="M70 31 V60" opacity=".2"/><circle class="det" cx="70" cy="8" r="5"/>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">04 · Rotation Loop (5/7)</span><span class="cat-badge">Sagnac &amp; Common-Path</span></div>
-          <h3><a href="04_sagnac_interferometer.html">Sagnac Interferometer</a></h3>
-          <p>Counter-propagating pulses sharing one closed loop. Exact reciprocity at rest, rotational phase Δφ = 8πNAΩ/(λc), π/2 non-reciprocal bias, and the fibre-optic gyroscope.</p>
-          <div class="tags"><span class="m">2 configurations</span><span>reciprocity</span><span>FOG bias</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="04_sagnac_interferometer.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/YaQUkjlqF6o" target="_blank" rel="noopener">Watch 5/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="common-path">
-        <a class="fig-link" href="05_common_path_interferometer.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Birefringent common-path delay line schematic">
-            <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H200"/>
-            <rect x="66" y="36" width="22" height="38" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/><path d="M100 36 L132 36 L132 74 L112 74 Z" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/><path d="M100 36 L112 74 L100 74 Z" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/>
-            <path d="M146 48 v14 M140 55 h12" stroke="#ffa23a" stroke-width="1.6"/><path d="M44 49 l12 12 M44 61 l12 -12" stroke="#ff4fd8" stroke-width="1.4" opacity=".8"/>
-            <rect class="bs" x="166" y="48" width="12" height="14"/><path class="beam" d="M178 55 L204 40"/><path class="cy" d="M178 55 L204 70"/>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">05 · Polarizations (6/7)</span><span class="cat-badge">Sagnac &amp; Common-Path</span></div>
-          <h3><a href="05_common_path_interferometer.html">Common-Path Interferometers</a></h3>
-          <p>TWINS-type birefringent BBO wedge delay line (~100× stage jitter suppression via Eimerl Sellmeier fits) and polarization-shearing Nomarski DIC microscopy.</p>
-          <div class="tags"><span class="m">2 configurations</span><span>BBO Δn, Δn<sub>g</sub></span><span>DIC relief</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="05_common_path_interferometer.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/P-kqsryfWEQ" target="_blank" rel="noopener">Watch 6/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="fiber">
-        <a class="fig-link" href="06_fiber_interferometers.html">
-          <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Fibre interferometer schematic with couplers and coils">
-            <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 C42 55 46 55 58 55"/>
-            <rect x="56" y="51" width="18" height="8" rx="4" fill="rgba(207,234,255,.2)" stroke="#59d6ff"/>
-            <path class="a1" d="M74 53 C92 40 96 26 110 26 S 140 40 150 53"/><circle cx="114" cy="22" r="12" fill="none" stroke="#d8b04a" stroke-width="1.4"/><circle cx="114" cy="22" r="8" fill="none" stroke="#d8b04a" stroke-width="1" opacity=".7"/>
-            <path class="a2" d="M74 57 C92 70 96 86 110 86 S 140 70 150 57"/>
-            <rect x="148" y="51" width="18" height="8" rx="4" fill="rgba(207,234,255,.2)" stroke="#59d6ff"/><path class="beam" d="M166 53 L200 42"/><path class="cy" d="M166 57 L200 68"/>
-          </svg></div>
-        </a>
-        <div class="body">
-          <div class="card-top"><span class="num">06 · Guided Wave (7/7)</span><span class="cat-badge">Optical Fiber</span></div>
-          <h3><a href="06_fiber_interferometers.html">Fibre Interferometers</a></h3>
-          <p>1550 nm fused couplers, dispersion-unbalanced fibre Mach–Zehnder (GDD = β₂ΔL), millikelvin temperature sensing, and Faraday rotator mirrors eliminating polarization fading.</p>
-          <div class="tags"><span class="m">2 configurations</span><span>β₂ at 1550 nm</span><span>Poincaré sphere</span></div>
-          <div class="card-actions">
-            <a class="btn primary" href="06_fiber_interferometers.html">Open 3D Simulator →</a>
-            <a class="btn yt" href="https://youtu.be/hAO9CS0us2E" target="_blank" rel="noopener">Watch 7/7 ↗</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- CATEGORY 2: VIDEO SERIES & PLAYLIST -->
-  <section id="videos" class="sec">
-    <div class="sec-head">
+      <span class="t-badge">7 Sims · 7 Videos</span>
+    </button>
+    <button class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-research" data-main-tab="research">
       <div>
-        <div class="sec-k">Category 02 · YouTube Explainers</div>
-        <h2>Complete 7-Part Video Series</h2>
-        <p class="sec-desc">Synchronized 4K visual explainers rendered directly from the 3D physics simulations above, paired with narrated scripts, captions, and chapter timestamps.</p>
+        <div class="t-k">Tab 02 · Visual Documentary Series</div>
+        <div class="t-name">Research Stories</div>
+        <div class="t-sub">Attosecond Science - 1: Faster Than Light Can Blink (7 Narrated Episodes &amp; Simulations)</div>
       </div>
-    </div>
+      <span class="t-badge">7 Episodes · Nobel Arc</span>
+    </button>
+  </div>
 
-    <div class="playlist-banner">
-      <div>
-        <h3>Femtosecond Interferometry — Complete 3D Visual Series (Episodes 00–06)</h3>
-        <p>Watch all seven episodes sequentially on <b>Photonization</b> (1/7 → 7/7), or open any episode alongside its interactive 3D simulator.</p>
-      </div>
-      <a class="btn yt" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">Open Full Playlist ↗</a>
-    </div>
-
-    <div class="vid-grid">
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 1/7 · Fundamentals</span><span class="dur">6:01</span></div>
-        <h3>Interferometer Fundamentals · Femtosecond Interferometry 1/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/eppsmeGRR5w" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=eppsmeGRR5w&list=PLchv1XMXMp58&index=1" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="00_interferometer_fundamentals.html">3D Sim →</a>
+  <!-- =================================================================== -->
+  <!-- TAB 1: PHOTONICS FUNDAMENTALS (SIMULATORS + INTERFEROMETER VIDEOS)   -->
+  <!-- =================================================================== -->
+  <div id="panel-fundamentals" class="tabpanel" role="tabpanel">
+    <section id="simulators" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">Category 01 · Interactive WebGL Simulations</div>
+          <h2>3D Femtosecond Interferometer Lab</h2>
+          <p class="sec-desc">Filter by interferometer category. Drag to orbit, scroll to zoom, press Space to pause, and test real dispersion, fringe visibility, and phase delays live.</p>
         </div>
       </div>
 
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 2/7 · Two-Beam</span><span class="dur">6:01</span></div>
-        <h3>The Mach–Zehnder Interferometer · Femtosecond Interferometry 2/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/ScRewRqokyk" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=ScRewRqokyk&list=PLchv1XMXMp58&index=2" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="01_mach_zehnder_interferometer.html">3D Sim →</a>
+      <div class="filters" role="tablist" aria-label="Filter simulators by optics category">
+        <button class="fbtn active" type="button" data-filter="all">All Modules (7)</button>
+        <button class="fbtn" type="button" data-filter="two-beam">Two-Beam Splitting (3)</button>
+        <button class="fbtn" type="button" data-filter="resonator">Resonators &amp; Multi-Beam (1)</button>
+        <button class="fbtn" type="button" data-filter="common-path">Sagnac &amp; Common-Path (2)</button>
+        <button class="fbtn" type="button" data-filter="fiber">Optical Fiber (1)</button>
+      </div>
+
+      <div class="grid" id="sim-grid">
+
+        <article class="card" data-cat="two-beam">
+          <a class="fig-link" href="00_interferometer_fundamentals.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Split, delay and recombine schematic">
+              <defs><filter id="gl" filterUnits="userSpaceOnUse" x="-10" y="-10" width="240" height="130"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+              <rect class="box" x="8" y="30" width="26" height="14" rx="2"/><path class="beam" d="M34 37 H62"/>
+              <path class="a1" d="M62 37 H150 V80"/><path class="a2" d="M62 37 V80 H90 V96 H110 V80 H150"/>
+              <rect class="bs" x="56" y="31" width="12" height="12"/><rect class="bs" x="144" y="74" width="12" height="12"/>
+              <path class="beam" d="M156 80 H196"/><path class="cy" d="M150 86 V102"/><circle class="det" cx="202" cy="80" r="6"/>
+              <path d="M92 99 H108" stroke="#ffa23a" stroke-width="1" opacity=".6"/><text class="txt" x="94" y="108">τ</text>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">00 · Fundamentals (1/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
+            <h3><a href="00_interferometer_fundamentals.html">Interferometer Fundamentals</a></h3>
+            <p>Split one 20 fs pulse, delay a copy, recombine. Field superposition I = I₁ + I₂ + 2√(I₁I₂)|γ|cos ω₀τ, fringe visibility, energy conservation, and why chirp is invisible to linear interferometry.</p>
+            <div class="tags"><span>coherence γ(τ)</span><span>Wiener–Khinchin</span><span>chirp invariance</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="00_interferometer_fundamentals.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/eppsmeGRR5w" target="_blank" rel="noopener">Watch 1/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="two-beam">
+          <a class="fig-link" href="01_mach_zehnder_interferometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Mach–Zehnder schematic with sample">
+              <rect class="box" x="6" y="22" width="24" height="14" rx="2"/><path class="beam" d="M30 29 H52"/>
+              <path class="a1" d="M52 29 H160 V86"/><path class="a2" d="M52 29 V86 H160"/>
+              <rect class="bs" x="46" y="23" width="12" height="12"/><rect class="bs" x="154" y="80" width="12" height="12"/>
+              <line class="mir" x1="155" y1="24" x2="165" y2="34"/><line class="mir" x1="47" y1="81" x2="57" y2="91"/>
+              <rect x="96" y="21" width="12" height="16" fill="rgba(159,216,255,.22)" stroke="#8fe6ff" stroke-width="1"/>
+              <path class="beam" d="M166 86 H200"/><path class="cy" d="M160 92 V106"/><circle class="det" cx="205" cy="86" r="6"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">01 · Separate Arms (2/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
+            <h3><a href="01_mach_zehnder_interferometer.html">Mach–Zehnder Interferometer</a></h3>
+            <p>Complementary outputs, spatial tilt fringes Λ = λ/2θ, and how a fused silica sample separates carrier phase delay from envelope group delay (Sellmeier dispersion).</p>
+            <div class="tags"><span>n vs n<sub>g</sub></span><span>Sellmeier SiO₂</span><span>dark port</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="01_mach_zehnder_interferometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/ScRewRqokyk" target="_blank" rel="noopener">Watch 2/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="two-beam">
+          <a class="fig-link" href="02_michelson_interferometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Michelson schematic">
+              <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H96"/>
+              <path class="a1" d="M96 55 H180"/><path class="a2" d="M96 55 V12"/><path class="beam" d="M96 55 V98"/>
+              <rect class="bs" x="90" y="49" width="12" height="12"/><line class="mir" x1="182" y1="45" x2="182" y2="65"/><line class="mir" x1="86" y1="10" x2="106" y2="10"/>
+              <path d="M112 10 h16" stroke="#ffa23a" stroke-width="1" opacity=".7"/><text class="txt" x="114" y="20">d</text>
+              <circle class="det" cx="96" cy="102" r="6"/><text class="txt" x="140" y="96">FTIR · Twyman–Green</text>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">02 · Out &amp; Back (3/7)</span><span class="cat-badge">Two-Beam Splitting</span></div>
+            <h3><a href="02_michelson_interferometer.html">Michelson Interferometer</a></h3>
+            <p>Double pass delay τ = 2d/c, flat mirrors, tilt-insensitive retroreflectors with separated return beams, Fourier-transform spectroscopy, and Twyman–Green surface testing.</p>
+            <div class="tags"><span class="m">3 configurations</span><span>FT spectroscopy</span><span>Twyman–Green</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="02_michelson_interferometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/0PGpg_C2exk" target="_blank" rel="noopener">Watch 3/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="resonator">
+          <a class="fig-link" href="03_fabry_perot_interferometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Fabry–Pérot schematic with multiple reflections">
+              <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H78"/>
+              <line class="mir" x1="80" y1="20" x2="80" y2="90"/><line class="mir" x1="140" y1="20" x2="140" y2="90"/>
+              <path class="a1" d="M80 55 L140 48 L80 41 L140 34 L80 27" opacity=".9"/>
+              <path class="beam" d="M140 55 H200" opacity="1"/><path class="beam" d="M140 62 H186" opacity=".55"/><path class="beam" d="M140 69 H172" opacity=".3"/><path class="beam" d="M140 76 H160" opacity=".15"/>
+              <text class="txt" x="92" y="104">ring-down · finesse</text>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">03 · Cavity Optics (4/7)</span><span class="cat-badge">Resonators &amp; Multi-Beam</span></div>
+            <h3><a href="03_fabry_perot_interferometer.html">Fabry–Pérot Interferometer</a></h3>
+            <p>Multiple-beam ring-down pulse trains, Airy comb resonance &amp; finesse, Fizeau fringes of equal thickness, and Gires–Tournois all-pass mirrors for dispersion control.</p>
+            <div class="tags"><span class="m">3 configurations</span><span>Airy · finesse</span><span>GTI dispersion</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="03_fabry_perot_interferometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/TBaUn0othuA" target="_blank" rel="noopener">Watch 4/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="common-path">
+          <a class="fig-link" href="04_sagnac_interferometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Sagnac loop schematic">
+              <rect class="box" x="6" y="18" width="24" height="14" rx="2"/><path class="beam" d="M30 25 H70"/>
+              <path class="a1" d="M70 25 H170 V92 H70 Z"/><path class="a2" d="M74 29 H166 V88 H74 Z" opacity=".75"/>
+              <rect class="bs" x="64" y="19" width="12" height="12"/>
+              <path d="M100 58 a20 20 0 1 1 20 20" stroke="#59d6ff" stroke-width="1.6" fill="none" filter="url(#gl)"/><path d="M118 74 l4 5 l-6 1" stroke="#59d6ff" stroke-width="1.6" fill="none"/><text class="txt" x="132" y="62">Ω</text>
+              <path class="beam" d="M70 31 V60" opacity=".2"/><circle class="det" cx="70" cy="8" r="5"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">04 · Rotation Loop (5/7)</span><span class="cat-badge">Sagnac &amp; Common-Path</span></div>
+            <h3><a href="04_sagnac_interferometer.html">Sagnac Interferometer</a></h3>
+            <p>Counter-propagating pulses sharing one closed loop. Exact reciprocity at rest, rotational phase Δφ = 8πNAΩ/(λc), π/2 non-reciprocal bias, and the fibre-optic gyroscope.</p>
+            <div class="tags"><span class="m">2 configurations</span><span>reciprocity</span><span>FOG bias</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="04_sagnac_interferometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/YaQUkjlqF6o" target="_blank" rel="noopener">Watch 5/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="common-path">
+          <a class="fig-link" href="05_common_path_interferometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Birefringent common-path delay line schematic">
+              <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 H200"/>
+              <rect x="66" y="36" width="22" height="38" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/><path d="M100 36 L132 36 L132 74 L112 74 Z" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/><path d="M100 36 L112 74 L100 74 Z" fill="rgba(255,226,176,.12)" stroke="#ffd28a"/>
+              <path d="M146 48 v14 M140 55 h12" stroke="#ffa23a" stroke-width="1.6"/><path d="M44 49 l12 12 M44 61 l12 -12" stroke="#ff4fd8" stroke-width="1.4" opacity=".8"/>
+              <rect class="bs" x="166" y="48" width="12" height="14"/><path class="beam" d="M178 55 L204 40"/><path class="cy" d="M178 55 L204 70"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">05 · Polarizations (6/7)</span><span class="cat-badge">Sagnac &amp; Common-Path</span></div>
+            <h3><a href="05_common_path_interferometer.html">Common-Path Interferometers</a></h3>
+            <p>TWINS-type birefringent BBO wedge delay line (~100× stage jitter suppression via Eimerl Sellmeier fits) and polarization-shearing Nomarski DIC microscopy.</p>
+            <div class="tags"><span class="m">2 configurations</span><span>BBO Δn, Δn<sub>g</sub></span><span>DIC relief</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="05_common_path_interferometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/P-kqsryfWEQ" target="_blank" rel="noopener">Watch 6/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="fiber">
+          <a class="fig-link" href="06_fiber_interferometers.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Fibre interferometer schematic with couplers and coils">
+              <rect class="box" x="6" y="48" width="24" height="14" rx="2"/><path class="beam" d="M30 55 C42 55 46 55 58 55"/>
+              <rect x="56" y="51" width="18" height="8" rx="4" fill="rgba(207,234,255,.2)" stroke="#59d6ff"/>
+              <path class="a1" d="M74 53 C92 40 96 26 110 26 S 140 40 150 53"/><circle cx="114" cy="22" r="12" fill="none" stroke="#d8b04a" stroke-width="1.4"/><circle cx="114" cy="22" r="8" fill="none" stroke="#d8b04a" stroke-width="1" opacity=".7"/>
+              <path class="a2" d="M74 57 C92 70 96 86 110 86 S 140 70 150 57"/>
+              <rect x="148" y="51" width="18" height="8" rx="4" fill="rgba(207,234,255,.2)" stroke="#59d6ff"/><path class="beam" d="M166 53 L200 42"/><path class="cy" d="M166 57 L200 68"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">06 · Guided Wave (7/7)</span><span class="cat-badge">Optical Fiber</span></div>
+            <h3><a href="06_fiber_interferometers.html">Fibre Interferometers</a></h3>
+            <p>1550 nm fused couplers, dispersion-unbalanced fibre Mach–Zehnder (GDD = β₂ΔL), millikelvin temperature sensing, and Faraday rotator mirrors eliminating polarization fading.</p>
+            <div class="tags"><span class="m">2 configurations</span><span>β₂ at 1550 nm</span><span>Poincaré sphere</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="06_fiber_interferometers.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://youtu.be/hAO9CS0us2E" target="_blank" rel="noopener">Watch 7/7 ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="videos" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">Category 02 · YouTube Explainers (Photonics Fundamentals)</div>
+          <h2>Femtosecond Interferometry — 7-Part Video Series</h2>
+          <p class="sec-desc">Synchronized 4K visual explainers rendered from the 3D physics simulations above, paired with narrated chapters and interactive controls.</p>
         </div>
       </div>
 
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 3/7 · Double Pass</span><span class="dur">6:01</span></div>
-        <h3>The Michelson Interferometer · Femtosecond Interferometry 3/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/0PGpg_C2exk" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=0PGpg_C2exk&list=PLchv1XMXMp58&index=3" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="02_michelson_interferometer.html">3D Sim →</a>
+      <div class="playlist-banner">
+        <div>
+          <h3>Femtosecond Interferometry — Complete 3D Visual Series (Episodes 00–06)</h3>
+          <p>Watch all seven episodes sequentially on <b>Photonization</b> (1/7 → 7/7), or open any episode alongside its interactive 3D simulator.</p>
+        </div>
+        <a class="btn yt" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">Open Full Playlist ↗</a>
+      </div>
+
+      <div class="vid-grid">
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 1/7 · Fundamentals</span><span class="dur">6:01</span></div>
+          <h3>Interferometer Fundamentals · Femtosecond Interferometry 1/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/eppsmeGRR5w" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=eppsmeGRR5w&list=PLchv1XMXMp58&index=1" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="00_interferometer_fundamentals.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 2/7 · Two-Beam</span><span class="dur">6:01</span></div>
+          <h3>The Mach–Zehnder Interferometer · Femtosecond Interferometry 2/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/ScRewRqokyk" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=ScRewRqokyk&list=PLchv1XMXMp58&index=2" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="01_mach_zehnder_interferometer.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 3/7 · Double Pass</span><span class="dur">6:01</span></div>
+          <h3>The Michelson Interferometer · Femtosecond Interferometry 3/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/0PGpg_C2exk" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=0PGpg_C2exk&list=PLchv1XMXMp58&index=3" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="02_michelson_interferometer.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 4/7 · Cavities</span><span class="dur">6:01</span></div>
+          <h3>The Fabry–Pérot Interferometer · Femtosecond Interferometry 4/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/TBaUn0othuA" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=TBaUn0othuA&list=PLchv1XMXMp58&index=4" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="03_fabry_perot_interferometer.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 5/7 · Rotation</span><span class="dur">6:01</span></div>
+          <h3>The Sagnac Interferometer · Femtosecond Interferometry 5/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/YaQUkjlqF6o" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=YaQUkjlqF6o&list=PLchv1XMXMp58&index=5" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="04_sagnac_interferometer.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 6/7 · Common-Path</span><span class="dur">6:01</span></div>
+          <h3>Common-Path Interferometers · Femtosecond Interferometry 6/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/P-kqsryfWEQ" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=P-kqsryfWEQ&list=PLchv1XMXMp58&index=6" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="05_common_path_interferometer.html">3D Sim →</a>
+          </div>
+        </div>
+
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 7/7 · Guided Wave</span><span class="dur">6:01</span></div>
+          <h3>Fibre Interferometers · Femtosecond Interferometry 7/7</h3>
+          <div class="vid-links">
+            <a class="watch" href="https://youtu.be/hAO9CS0us2E" target="_blank" rel="noopener">Watch Video ↗</a>
+            <a href="https://www.youtube.com/watch?v=hAO9CS0us2E&list=PLchv1XMXMp58&index=7" target="_blank" rel="noopener">In Playlist ↗</a>
+            <a href="06_fiber_interferometers.html">3D Sim →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="physics" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-k">Category 03 · Physical Models &amp; Reference Constants</div>
+          <h2>Numerical Foundations</h2>
         </div>
       </div>
 
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 4/7 · Cavities</span><span class="dur">6:01</span></div>
-        <h3>The Fabry–Pérot Interferometer · Femtosecond Interferometry 4/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/TBaUn0othuA" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=TBaUn0othuA&list=PLchv1XMXMp58&index=4" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="03_fabry_perot_interferometer.html">3D Sim →</a>
+      <div class="phys-grid">
+        <div class="phys-card">
+          <h4>Transform-Limited Pulses</h4>
+          <p>Default pulse: 20 fs FWHM Gaussian centered at 800 nm (T ≈ 2.67 fs, Δλ ≈ 47 nm). Optical fiber simulations model the 1550 nm telecom band.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Sellmeier Material Dispersion</h4>
+          <p>Fused silica refractive index and group index from Malitson (1965) (n ≈ 1.4533, n<sub>g</sub> ≈ 1.4671 at 800 nm); BBO crystal fits from Eimerl et al. (1987).</p>
+        </div>
+        <div class="phys-card">
+          <h4>Exact Superposition &amp; Energy</h4>
+          <p>Interference is evaluated directly from complex field superposition or spectral integrals using lossless beamsplitters with Stokes convention (r′ = −r).</p>
+        </div>
+        <div class="phys-card">
+          <h4>Wave-Packet Scaling</h4>
+          <p>1 fs of optical delay equals 0.2998 µm path length (represented cleanly in 3D scene units so carrier fringes and group envelopes remain visible).</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- TAB 2: RESEARCH STORIES (ATTOSECOND SCIENCE - 1 / FTLCB)            -->
+  <!-- =================================================================== -->
+  <div id="panel-research" class="tabpanel hidden" role="tabpanel">
+    <section class="sec" id="attosecond-story">
+      <div class="story-hero">
+        <div class="sec-k rs">Research Stories · Series 01 (7 Episodes)</div>
+        <h2>Attosecond Science - 1: Faster Than Light Can Blink</h2>
+        <p>Seven narrated physics episodes tracing one unbroken chain of ideas from the first ruby laser (1960), through optical tweezers and chirped pulse amplification (Nobel Prize 2018), to high-harmonic generation and attosecond flashes (Nobel Prize 2023) — plus today's frontier of optical Schrödinger-cat states.</p>
+        <div class="ruler-band" aria-hidden="true"></div>
+        <div class="ruler-labels">
+          <span><b>694 nm</b> · Ruby Laser (1960)</span>
+          <span><b>347 nm</b> · Second Harmonic (1961)</span>
+          <span><b>32 nm</b> · 33rd Harmonic Plateau (1988)</span>
+          <span><b>~10 nm</b> · Attosecond XUV Bursts (2001–Today)</span>
+        </div>
+        <div class="story-ctas">
+          <a class="btn violet" href="attosecond/">Open Full Series Archive, Scripts &amp; Simulation Plates →</a>
+          <a class="btn yt" id="atto-playlist-btn" href="https://www.youtube.com/@Photonization/playlists" target="_blank" rel="noopener">Watch Playlist on @Photonization ↗</a>
+          <a class="btn" href="attosecond/#papers">Browse Landmark Papers →</a>
         </div>
       </div>
 
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 5/7 · Rotation</span><span class="dur">6:01</span></div>
-        <h3>The Sagnac Interferometer · Femtosecond Interferometry 5/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/YaQUkjlqF6o" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=YaQUkjlqF6o&list=PLchv1XMXMp58&index=5" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="04_sagnac_interferometer.html">3D Sim →</a>
+      <div class="grid">
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e1">
+            <div class="fig plate"><img src="attosecond/media/e01_shg_growth.png" alt="Second-harmonic growth along the crystal" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 1/7 · 1960–1962</span><span class="cat-badge">4:42</span></div>
+            <h3><a href="attosecond/#e1">The Laser Lights the Fuse</a></h3>
+            <p>Intense laser light makes matter respond nonlinearly, generating new colours (second harmonics) when waves remain phase-matched or quasi-phase-matched along a crystal.</p>
+            <div class="tags"><span>Maiman 1960</span><span>Franken 1961</span><span>Phase matching</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E01_laser_and_nonlinear_optics.mp4" controls preload="none" playsinline aria-label="Episode 1 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e1">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e2">
+            <div class="fig plate"><img src="attosecond/media/e02_axial_force.png" alt="Optical tweezer axial gradient and scattering force" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 2/7 · 1970–1993</span><span class="cat-badge nobel">Nobel 2018 · 4:34</span></div>
+            <h3><a href="attosecond/#e2">Tweezers Made of Light</a></h3>
+            <p>Ashkin's gradient force overcomes radiation-pressure scattering in a single focused beam to trap dielectric beads, live bacteria, and track single kinesin molecular steps.</p>
+            <div class="tags"><span>Arthur Ashkin</span><span>Gradient force</span><span>Optical trap</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E02_optical_tweezers.mp4" controls preload="none" playsinline aria-label="Episode 2 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e2">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e3">
+            <div class="fig plate"><img src="attosecond/media/e03_cpa_stages.png" alt="Chirped pulse amplification stages" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 3/7 · 1969–1996</span><span class="cat-badge nobel">Nobel 2018 · 4:33</span></div>
+            <h3><a href="attosecond/#e3">Stretch, Amplify, Compress</a></h3>
+            <p>Breaking the amplifier self-focusing intensity wall: chirped pulse amplification stretches pulses in time, amplifies safely at low B-integral, and compresses to terawatt-petawatt peaks.</p>
+            <div class="tags"><span>Strickland &amp; Mourou</span><span>CPA</span><span>B-integral</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E03_chirped_pulse_amplification.mp4" controls preload="none" playsinline aria-label="Episode 3 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e3">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e4">
+            <div class="fig plate"><img src="attosecond/media/e04_keldysh_map.png" alt="Keldysh tunnelling vs multiphoton ionization map" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 4/7 · 1965–1992</span><span class="cat-badge">4:22</span></div>
+            <h3><a href="attosecond/#e4">When Light Tears Atoms Apart</a></h3>
+            <p>Strong-field tunnel ionization (Keldysh parameter γ &lt; 1), Agostini's above-threshold ionization peaks, and L'Huillier's surprising flat high-harmonic spectral plateau.</p>
+            <div class="tags"><span>Keldysh γ</span><span>Agostini ATI</span><span>Harmonic plateau</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E04_strong_field_ionization.mp4" controls preload="none" playsinline aria-label="Episode 4 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e4">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e5">
+            <div class="fig plate"><img src="attosecond/media/e05_hhg_spectrum.png" alt="TDSE high-harmonic generation plateau and cutoff" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 5/7 · 1992–1994</span><span class="cat-badge">4:44</span></div>
+            <h3><a href="attosecond/#e5">The Three-Step Model</a></h3>
+            <p>Tunnel out, accelerate, recombine: classical rescattering &amp; full 1D Schrödinger simulations explain the E<sub>max</sub> = I<sub>p</sub> + 3.17 U<sub>p</sub> cutoff and attosecond half-cycle bursts.</p>
+            <div class="tags"><span>Corkum 1993</span><span>Lewenstein SFA</span><span>TDSE cutoff</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E05_three_step_model_hhg.mp4" controls preload="none" playsinline aria-label="Episode 5 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e5">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e6">
+            <div class="fig plate"><img src="attosecond/media/e06_rabbitt.png" alt="RABBITT attosecond pulse-train sideband trace" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 6/7 · 2001</span><span class="cat-badge nobel">Nobel 2023 · 5:25</span></div>
+            <h3><a href="attosecond/#e6">Catching the Attosecond</a></h3>
+            <p>Two optical stopwatches for electron time: Agostini's RABBITT (~250 as pulse trains) and Krausz's attosecond streaking (~650 as isolated bursts), completing the 2023 Nobel arc.</p>
+            <div class="tags"><span>RABBITT</span><span>Streaking</span><span>Agostini · Krausz · L'Huillier</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E06_attosecond_pulses.mp4" controls preload="none" playsinline aria-label="Episode 6 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e6">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card rs-card">
+          <a class="fig-link" href="attosecond/#e7">
+            <div class="fig plate"><img src="attosecond/media/e07_cat_wigner.png" alt="Optical Schrödinger-cat state Wigner function" loading="lazy"></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">Ep. 7/7 · 2008–Today</span><span class="cat-badge">3:53</span></div>
+            <h3><a href="attosecond/#e7">Faster, Shorter, Quantum</a></h3>
+            <p>From 80-as and 43-as soft-X-ray records to 20-as neon photoemission delays and conditioning HHG back-action to generate non-classical optical Schrödinger-cat states.</p>
+            <div class="tags"><span>43 as record</span><span>Photoemission delay</span><span>Optical cat states</span></div>
+            <details class="inline-vid">
+              <summary>▶ Watch Episode Film (720p Preview)</summary>
+              <video src="attosecond/episodes/E07_frontiers.mp4" controls preload="none" playsinline aria-label="Episode 7 video preview"></video>
+            </details>
+            <div class="card-actions">
+              <a class="btn violet" href="attosecond/#e7">Sim Plates &amp; Script →</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="sec">
+        <div class="sec-head">
+          <div>
+            <div class="sec-k rs">Series Milestones · Physics Benchmarks</div>
+            <h2>From Milliwatts to Attoseconds</h2>
+          </div>
+        </div>
+        <div class="phys-grid">
+          <div class="phys-card rs">
+            <h4>Phase Matching &amp; Harmonics</h4>
+            <p>Coupled-wave equations demonstrate sinc²(ΔkL/2) mismatch suppression, tanh² pump depletion, and periodic quasi-phase matching.</p>
+          </div>
+          <div class="phys-card rs">
+            <h4>2018 Nobel Prize Milestones</h4>
+            <p>Ashkin's 3D gradient optical traps (Ep. 2) and Strickland &amp; Mourou's chirped pulse amplification (Ep. 3) unlocked ultra-intense table-top fields.</p>
+          </div>
+          <div class="phys-card rs">
+            <h4>3.17 U<sub>p</sub> Electron Return</h4>
+            <p>Newtonian trajectories and 1D TDSE quantization share the exact I<sub>p</sub> + 3.17 U<sub>p</sub> high-harmonic cutoff behind attosecond bursts.</p>
+          </div>
+          <div class="phys-card rs">
+            <h4>2023 Nobel Prize &amp; Quantum HHG</h4>
+            <p>RABBITT and streaking resolve sub-femtosecond pulses directly, linking strong-field ionization today with quantum optical cat states.</p>
+          </div>
         </div>
       </div>
-
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 6/7 · Common-Path</span><span class="dur">6:01</span></div>
-        <h3>Common-Path Interferometers · Femtosecond Interferometry 6/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/P-kqsryfWEQ" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=P-kqsryfWEQ&list=PLchv1XMXMp58&index=6" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="05_common_path_interferometer.html">3D Sim →</a>
-        </div>
-      </div>
-
-      <div class="vid-card">
-        <div class="vid-ep"><span>Episode 7/7 · Guided Wave</span><span class="dur">6:01</span></div>
-        <h3>Fibre Interferometers · Femtosecond Interferometry 7/7</h3>
-        <div class="vid-links">
-          <a class="watch" href="https://youtu.be/hAO9CS0us2E" target="_blank" rel="noopener">Watch Video ↗</a>
-          <a href="https://www.youtube.com/watch?v=hAO9CS0us2E&list=PLchv1XMXMp58&index=7" target="_blank" rel="noopener">In Playlist ↗</a>
-          <a href="06_fiber_interferometers.html">3D Sim →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATEGORY 3: PHYSICS CONVENTIONS -->
-  <section id="physics" class="sec">
-    <div class="sec-head">
-      <div>
-        <div class="sec-k">Category 03 · Physical Models &amp; Reference Constants</div>
-        <h2>Numerical Foundations</h2>
-      </div>
-    </div>
-
-    <div class="phys-grid">
-      <div class="phys-card">
-        <h4>Transform-Limited Pulses</h4>
-        <p>Default pulse: 20 fs FWHM Gaussian centered at 800 nm (T ≈ 2.67 fs, Δλ ≈ 47 nm). Optical fiber simulations model the 1550 nm telecom band.</p>
-      </div>
-      <div class="phys-card">
-        <h4>Sellmeier Material Dispersion</h4>
-        <p>Fused silica refractive index and group index from Malitson (1965) (n ≈ 1.4533, n<sub>g</sub> ≈ 1.4671 at 800 nm); BBO crystal fits from Eimerl et al. (1987).</p>
-      </div>
-      <div class="phys-card">
-        <h4>Exact Superposition &amp; Energy</h4>
-        <p>Interference is evaluated directly from complex field superposition or spectral integrals using lossless beamsplitters with Stokes convention (r′ = −r).</p>
-      </div>
-      <div class="phys-card">
-        <h4>Wave-Packet Scaling</h4>
-        <p>1 fs of optical delay equals 0.2998 µm path length (represented cleanly in 3D scene units so carrier fringes and group envelopes remain visible).</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <footer>
-    <div><b>Photonization</b> · Interactive Optical Simulations · Watch on <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">YouTube @Photonization</a></div>
-    <div>Series soundtrack: original CC0 compositions · Narration: Kokoro TTS (Apache-2.0) · 3D engine: Three.js r128</div>
+    <div><b>Photonization</b> · Photonics Fundamentals &amp; Research Stories · Watch on <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">YouTube @Photonization</a></div>
+    <div>Original CC0 soundtracks · Narration: Kokoro TTS (Apache-2.0) · 3D engine: Three.js r128</div>
   </footer>
 </main>
 
 <script>
-/* Category filter bar */
+/* Primary Main-Tab Router (#photonics-fundamentals / #research-stories) */
+(function(){
+  const panels = {
+    fundamentals: document.getElementById('panel-fundamentals'),
+    research: document.getElementById('panel-research')
+  };
+  const tabControls = [...document.querySelectorAll('[data-main-tab]')];
+
+  function setMainTab(name, updateHash){
+    const active = name === 'research' ? 'research' : 'fundamentals';
+    Object.entries(panels).forEach(([k, el]) => {
+      if (el) el.classList.toggle('hidden', k !== active);
+    });
+    tabControls.forEach(el => {
+      const isAct = el.dataset.mainTab === active;
+      el.classList.toggle('active', isAct);
+      if (el.getAttribute('role') === 'tab') el.setAttribute('aria-selected', String(isAct));
+    });
+    if (updateHash) {
+      const targetHash = active === 'research' ? '#research-stories' : '#photonics-fundamentals';
+      if (location.hash !== targetHash) history.replaceState(null, '', targetHash);
+    }
+  }
+
+  tabControls.forEach(btn => btn.addEventListener('click', () => {
+    setMainTab(btn.dataset.mainTab, true);
+  }));
+
+  document.querySelectorAll('[data-open-tab]').forEach(btn => btn.addEventListener('click', () => {
+    const t = btn.dataset.openTab;
+    setMainTab(t, true);
+    const tabsEl = document.querySelector('.main-tabs');
+    if (tabsEl) tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+
+  document.querySelectorAll('[data-jump-tab]').forEach(a => a.addEventListener('click', () => {
+    setMainTab(a.dataset.jumpTab, false);
+  }));
+
+  function syncFromLocation(){
+    const h = (location.hash || '').toLowerCase();
+    const p = new URLSearchParams(location.search).get('tab');
+    if (h === '#research-stories' || h === '#attosecond-story' || p === 'research' || p === 'research-stories') {
+      setMainTab('research', false);
+    } else {
+      setMainTab('fundamentals', false);
+    }
+  }
+  syncFromLocation();
+  addEventListener('hashchange', syncFromLocation);
+})();
+
+/* Sub-category filter bar inside Photonics Fundamentals */
 (function(){
   const btns = [...document.querySelectorAll('.fbtn')];
   const cards = [...document.querySelectorAll('#sim-grid article.card')];
