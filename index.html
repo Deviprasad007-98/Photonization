@@ -346,7 +346,7 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
         </div>
       </div>
       <a class="hub-row" href="#photonics-fundamentals" data-jump-tab="fundamentals">
-        <div><strong>Photonics Fundamentals</strong><small>7 Interactive 3D Interferometer Simulators &amp; 4K Video Explainers</small></div>
+        <div><strong>Photonics Fundamentals</strong><small>13 Interactive 3D Labs (Interferometry &amp; Optical Spectroscopy for Nanophotonics)</small></div>
         <span class="pill-go">Open Tab →</span>
       </a>
       <a class="hub-row rs" href="#research-stories" data-jump-tab="research">
@@ -370,9 +370,9 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
       <div>
         <div class="t-k">Tab 01 · Interactive Instruments &amp; Videos</div>
         <div class="t-name">Photonics Fundamentals</div>
-        <div class="t-sub">7 Three.js 3D Interferometer Labs + Femtosecond Interferometry 7-Part Video Series</div>
+        <div class="t-sub">Femtosecond Interferometry (7) + Optical Spectroscopy for Nanophotonics (6)</div>
       </div>
-      <span class="t-badge">7 Sims · 7 Videos</span>
+      <span class="t-badge">13 Sims · 2 Series</span>
     </button>
     <button class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-research" data-main-tab="research">
       <div>
@@ -392,17 +392,18 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
       <div class="sec-head">
         <div>
           <div class="sec-k">Category 01 · Interactive WebGL Simulations</div>
-          <h2>3D Femtosecond Interferometer Lab</h2>
-          <p class="sec-desc">Filter by interferometer category. Drag to orbit, scroll to zoom, press Space to pause, and test real dispersion, fringe visibility, and phase delays live.</p>
+          <h2>3D Interferometry &amp; Spectroscopy Labs</h2>
+          <p class="sec-desc">Filter by optics category. Drag to orbit, scroll to zoom, press Space to pause, and explore dispersion, absorption, lifetimes, Raman shifts, FTIR FFTs, and nonlinear Z-scans live.</p>
         </div>
       </div>
 
       <div class="filters" role="tablist" aria-label="Filter simulators by optics category">
-        <button class="fbtn active" type="button" data-filter="all">All Modules (7)</button>
+        <button class="fbtn active" type="button" data-filter="all">All Modules (13)</button>
         <button class="fbtn" type="button" data-filter="two-beam">Two-Beam Splitting (3)</button>
         <button class="fbtn" type="button" data-filter="resonator">Resonators &amp; Multi-Beam (1)</button>
         <button class="fbtn" type="button" data-filter="common-path">Sagnac &amp; Common-Path (2)</button>
         <button class="fbtn" type="button" data-filter="fiber">Optical Fiber (1)</button>
+        <button class="fbtn" type="button" data-filter="spectroscopy">Optical Spectroscopy for Nanophotonics (6)</button>
       </div>
 
       <div class="grid" id="sim-grid">
@@ -562,6 +563,135 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
           </div>
         </article>
 
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="07_uv_vis_nir_spectrophotometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Dual-beam UV-Vis-NIR grating spectrophotometer">
+              <rect class="box" x="8" y="42" width="22" height="22" rx="2"/><path class="beam" d="M30 53 H64"/>
+              <line x1="64" y1="36" x2="64" y2="70" stroke="#59d6ff" stroke-width="2.5"/><path class="cy" d="M64 53 L102 32"/><path class="a2" d="M64 53 L102 74"/>
+              <rect class="gl" x="116" y="24" width="16" height="16" rx="2"/><rect class="gl" x="116" y="66" width="16" height="16" rx="2"/>
+              <path class="cy" d="M102 32 H164 L182 53"/><path class="a2" d="M102 74 H164 L182 53"/><rect class="box" x="182" y="43" width="24" height="20" rx="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">07 · Absorption (1/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="07_uv_vis_nir_spectrophotometer.html">UV–Vis–NIR Spectrophotometer</a></h3>
+            <p>D₂/W-Halogen lamps, Czerny–Turner grating, dual-beam chopper drift cancellation, Beer–Lambert stray-light ceiling, and direct vs indirect Tauc bandgaps.</p>
+            <div class="tags"><span class="m">250–1200 nm</span><span>Stray Light</span><span>Tauc E<sub>g</sub></span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="07_uv_vis_nir_spectrophotometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 1/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="08_photoluminescence_spectrometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="90 degree Photoluminescence spectrometer">
+              <rect class="box" x="12" y="22" width="26" height="16" rx="2"/><path class="cy" d="M38 30 H196"/>
+              <rect class="gl" x="98" y="20" width="20" height="20" rx="2"/><circle cx="108" cy="30" r="6" fill="rgba(255,162,58,.45)"/>
+              <path class="a1" d="M108 40 V78"/><line x1="94" y1="62" x2="122" y2="62" stroke="#ffa23a" stroke-width="2"/>
+              <rect class="box" x="94" y="78" width="28" height="20" rx="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">08 · Emission (2/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="08_photoluminescence_spectrometer.html">Photoluminescence (PL) Spectrometer</a></h3>
+            <p>90° orthogonal collection, longpass OD pump blocking, Stokes shift, Kasha invariance, I<sub>PL</sub> ∝ P<sup>α</sup> exciton power laws, and Energy Jacobian view.</p>
+            <div class="tags"><span class="m">90° Geometry</span><span>Kasha Rule</span><span>Power Law P<sup>α</sup></span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="08_photoluminescence_spectrometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 2/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="09_trpl_spectrometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Time-Resolved PL TCSPC photon counting setup">
+              <rect class="box" x="10" y="44" width="24" height="16" rx="2"/><path class="cy" d="M34 52 H120"/>
+              <rect class="gl" x="58" y="44" width="14" height="16" rx="2"/><path class="cy" d="M65 60 V86"/><rect class="box" x="52" y="84" width="26" height="14" rx="2"/>
+              <rect class="gl" x="116" y="42" width="18" height="20" rx="2"/><path class="a1" d="M125 42 V18"/><rect class="box" x="112" y="10" width="26" height="12" rx="2"/>
+              <path d="M150 86 L160 24 C172 56 184 74 206 82" fill="none" stroke="#3ee6a8" stroke-width="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">09 · Lifetime (3/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="09_trpl_spectrometer.html">TRPL / TCSPC Spectrometer</a></h3>
+            <p>Picosecond diode excitation + SPAD TCSPC histogramming, IRF reconvolution for sub-IRF decays, T<sub>rep</sub> &lt; 5τ wrap-around, Poisson χ², and 5% pile-up bias.</p>
+            <div class="tags"><span class="m">SPAD + TAC</span><span>IRF Reconv</span><span>μ &lt; 0.05 Rule</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="09_trpl_spectrometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 3/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="10_confocal_raman_microscope.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Confocal Raman microscope optical train">
+              <rect class="box" x="10" y="20" width="26" height="14" rx="2"/><path class="beam" d="M36 27 H96"/>
+              <line x1="88" y1="18" x2="104" y2="36" stroke="#59d6ff" stroke-width="2"/><path class="cy" d="M96 27 V76"/>
+              <polygon points="84,52 108,52 102,66 90,66" fill="rgba(130,190,255,.18)" stroke="#59d6ff"/><rect class="box" x="76" y="78" width="40" height="10" rx="2"/>
+              <path class="a1" d="M96 27 H156"/><circle cx="156" cy="27" r="6" fill="none" stroke="#ffd166" stroke-width="2"/>
+              <path class="a2" d="M162 27 H192"/><rect class="box" x="190" y="18" width="20" height="18" rx="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">10 · Vibrational (4/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="10_confocal_raman_microscope.html">Confocal Raman Microscope</a></h3>
+            <p>532 vs 785 nm (λ⁻⁴ cross-section vs fluorescence), ±100 cm⁻¹ Rayleigh notch rejection, Boltzmann anti-Stokes thermometry, and confocal pinhole axial sectioning.</p>
+            <div class="tags"><span class="m">c-Si 520.7 cm⁻¹</span><span>Boltzmann T</span><span>Δz Pinhole</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="10_confocal_raman_microscope.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 4/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="11_ftir_spectrometer.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="FTIR Michelson spectrometer with HeNe clock and ATR">
+              <rect class="box" x="10" y="46" width="24" height="16" rx="2"/><path class="a2" d="M34 54 H164"/>
+              <rect class="gl" x="94" y="44" width="20" height="20" rx="2"/><path class="a2" d="M104 20 V88"/>
+              <line x1="90" y1="18" x2="118" y2="18" stroke="#e2eeff" stroke-width="2.5"/><line x1="164" y1="40" x2="164" y2="68" stroke="#59d6ff" stroke-width="2.5"/>
+              <polygon points="104,68 94,82 114,82" fill="rgba(166,240,255,.3)" stroke="#59d6ff"/>
+              <rect class="box" x="92" y="88" width="24" height="14" rx="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">11 · Mid-IR FFT (5/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="11_ftir_spectrometer.html">FTIR Spectrometer</a></h3>
+            <p>Globar IR + 632.8 nm HeNe clock (316.4 nm sampling), KBr cutoff &lt;400 cm⁻¹, ZPD centerburst FFT, Boxcar (−21.7%) vs Happ–Genzel apodization, and diamond ATR.</p>
+            <div class="tags"><span class="m">316.4 nm Clock</span><span>Happ–Genzel</span><span>ATR n₁=2.4</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="11_ftir_spectrometer.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 5/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="spectroscopy">
+          <a class="fig-link" href="12_z_scan_setup.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Closed and Open Aperture Z-Scan setup">
+              <rect class="box" x="8" y="44" width="24" height="16" rx="2"/>
+              <path d="M32 48 L60 44 L110 51 L176 42 M32 56 L60 60 L110 53 L176 62" fill="none" stroke="#ff2f5f" stroke-width="2"/>
+              <ellipse cx="60" cy="52" rx="3" ry="14" fill="rgba(143,230,255,.25)" stroke="#59d6ff"/>
+              <rect class="gl" x="104" y="40" width="8" height="24" rx="1"/><line x1="168" y1="36" x2="168" y2="48" stroke="#59d6ff" stroke-width="2.5"/><line x1="168" y1="56" x2="168" y2="68" stroke="#59d6ff" stroke-width="2.5"/>
+              <rect class="box" x="180" y="42" width="22" height="20" rx="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">12 · Nonlinear (6/6)</span><span class="cat-badge">Nanophotonics</span></div>
+            <h3><a href="12_z_scan_setup.html">Z-Scan Nonlinear Setup</a></h3>
+            <p>Sheik–Bahae closed-aperture n₂ dispersion (Δz<sub>pv</sub> ≈ 1.7 z<sub>R</sub>), open-aperture TPA &amp; saturable absorption, CA/OA separation, and MHz thermal lensing flip.</p>
+            <div class="tags"><span class="m">Closed + Open</span><span>CA / OA Ratio</span><span>kHz vs MHz Flip</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="12_z_scan_setup.html">Open 3D Simulator →</a>
+              <a class="btn yt" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Spectroscopy 6/6 ↗</a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -653,6 +783,65 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
           </div>
         </div>
       </div>
+
+      <div class="playlist-banner" id="spectroscopy-series" style="margin-top:24px;">
+        <div>
+          <h3>Optical Spectroscopy for Nanophotonics — 6-Part 4K Series (Modules 07–12)</h3>
+          <p>Explore linear absorption, steady-state &amp; picosecond photoluminescence, confocal Raman microscopy, FTIR interferometry, and Z-scan nonlinear optics — each paired with an interactive 3D simulator.</p>
+        </div>
+        <a class="btn yt" id="spectroscopy-playlist-link" href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">Photonization Channel ↗</a>
+      </div>
+
+      <div class="vid-grid" id="spectroscopy-vid-grid">
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 1/6 · Absorption</span><span class="dur">6:00</span></div>
+          <h3>How a UV–Vis–NIR Spectrophotometer Works</h3>
+          <div class="vid-links">
+            <a class="watch" href="07_uv_vis_nir_spectrophotometer.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 2/6 · Emission</span><span class="dur">6:00</span></div>
+          <h3>Photoluminescence (PL) Spectroscopy Explained</h3>
+          <div class="vid-links">
+            <a class="watch" href="08_photoluminescence_spectrometer.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 3/6 · Lifetime</span><span class="dur">6:00</span></div>
+          <h3>TRPL &amp; TCSPC Lifetime Spectroscopy</h3>
+          <div class="vid-links">
+            <a class="watch" href="09_trpl_spectrometer.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 4/6 · Raman</span><span class="dur">6:00</span></div>
+          <h3>Confocal Raman Microscopy Explained</h3>
+          <div class="vid-links">
+            <a class="watch" href="10_confocal_raman_microscope.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 5/6 · Mid-IR FFT</span><span class="dur">6:00</span></div>
+          <h3>How an FTIR Spectrometer Works</h3>
+          <div class="vid-links">
+            <a class="watch" href="11_ftir_spectrometer.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div class="vid-ep"><span>Episode 6/6 · Nonlinear</span><span class="dur">6:00</span></div>
+          <h3>Z-Scan Nonlinear Optics (n₂ &amp; TPA)</h3>
+          <div class="vid-links">
+            <a class="watch" href="12_z_scan_setup.html">3D Sim →</a>
+            <a href="https://www.youtube.com/@Photonization" target="_blank" rel="noopener">@Photonization ↗</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="physics" class="sec">
@@ -679,6 +868,22 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
         <div class="phys-card">
           <h4>Wave-Packet Scaling</h4>
           <p>1 fs of optical delay equals 0.2998 µm path length (represented cleanly in 3D scene units so carrier fringes and group envelopes remain visible).</p>
+        </div>
+        <div class="phys-card">
+          <h4>Stray Light &amp; Tauc Fitting</h4>
+          <p>UV–Vis stray floor <i>s</i> bounds absorbance below −log₁₀(<i>s</i>); dual-beam ratioing cancels source flicker while Tauc exponents separate direct (<i>r</i>=½) and indirect (<i>r</i>=2) gaps.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Kasha, Jacobian &amp; TCSPC Pile-Up</h4>
+          <p>Energy conversion rescales <i>I</i>(<i>E</i>) = <i>I</i>(λ)·λ²/<i>hc</i>; IRF reconvolution resolves sub-IRF decays once TCSPC stays inside the <i>μ</i> &lt; 0.05 single-photon limit.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Boltzmann Raman &amp; FTIR FFT</h4>
+          <p>Anti-Stokes/Stokes ratios follow ν⁴·exp(−<i>hcν̃</i>/<i>k</i><sub>B</sub><i>T</i>); Happ–Genzel tapering crushes −21.7% Boxcar sidelobes, and diamond ATR probes depth <i>d</i><sub>p</sub> ∝ λ.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Sheik–Bahae Z-Scan &amp; Thermal Flip</h4>
+          <p>Dividing CA/OA isolates closed-aperture refraction Δ<i>T</i><sub>pv</sub> ≈ 0.406(1−<i>S</i>)<sup>0.25</sup>|ΔΦ₀| from TPA/SA while resolving kHz electronic Kerr vs MHz thermal lensing.</p>
         </div>
       </div>
     </section>
