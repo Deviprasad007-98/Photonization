@@ -330,8 +330,8 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
         <a class="btn yt" href="https://www.youtube.com/playlist?list=PLchv1XMXMp58" target="_blank" rel="noopener">Interferometry Playlist ↗</a>
       </div>
       <div class="meta">
-        <span>7 Interactive 3D WebGL Simulators</span>
-        <span>7-Part Interferometry Series</span>
+        <span>20 Interactive 3D WebGL Simulators</span>
+        <span>3 Complete Physics Series</span>
         <span>7-Part Attosecond Research Story</span>
         <span>Works Offline · Zero Tracking</span>
       </div>
@@ -346,7 +346,7 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
         </div>
       </div>
       <a class="hub-row" href="#photonics-fundamentals" data-jump-tab="fundamentals">
-        <div><strong>Photonics Fundamentals</strong><small>13 Interactive 3D Labs (Interferometry &amp; Optical Spectroscopy for Nanophotonics)</small></div>
+        <div><strong>Photonics Fundamentals</strong><small>20 Interactive 3D Labs (Interferometry, Spectroscopy &amp; Quantum Photonics)</small></div>
         <span class="pill-go">Open Tab →</span>
       </a>
       <a class="hub-row rs" href="#research-stories" data-jump-tab="research">
@@ -370,9 +370,9 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
       <div>
         <div class="t-k">Tab 01 · Interactive Instruments &amp; Videos</div>
         <div class="t-name">Photonics Fundamentals</div>
-        <div class="t-sub">Femtosecond Interferometry (7) + Optical Spectroscopy for Nanophotonics (6)</div>
+        <div class="t-sub">Interferometry (7) · Optical Spectroscopy (6) · Quantum Photonics (7)</div>
       </div>
-      <span class="t-badge">13 Sims · 2 Series</span>
+      <span class="t-badge">20 Sims · 3 Series</span>
     </button>
     <button class="main-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-research" data-main-tab="research">
       <div>
@@ -392,18 +392,19 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
       <div class="sec-head">
         <div>
           <div class="sec-k">Category 01 · Interactive WebGL Simulations</div>
-          <h2>3D Interferometry &amp; Spectroscopy Labs</h2>
-          <p class="sec-desc">Filter by optics category. Drag to orbit, scroll to zoom, press Space to pause, and explore dispersion, absorption, lifetimes, Raman shifts, FTIR FFTs, and nonlinear Z-scans live.</p>
+          <h2>3D Interferometry, Spectroscopy &amp; Quantum Photonics Labs</h2>
+          <p class="sec-desc">Filter by optics category (categorized per RP Photonics). Drag to orbit, scroll to zoom, press Space to pause, and explore wave interference, spectroscopy, and quantum optics live.</p>
         </div>
       </div>
 
       <div class="filters" role="tablist" aria-label="Filter simulators by optics category">
-        <button class="fbtn active" type="button" data-filter="all">All Modules (13)</button>
+        <button class="fbtn active" type="button" data-filter="all">All Modules (20)</button>
         <button class="fbtn" type="button" data-filter="two-beam">Two-Beam Splitting (3)</button>
         <button class="fbtn" type="button" data-filter="resonator">Resonators &amp; Multi-Beam (1)</button>
         <button class="fbtn" type="button" data-filter="common-path">Sagnac &amp; Common-Path (2)</button>
         <button class="fbtn" type="button" data-filter="fiber">Optical Fiber (1)</button>
-        <button class="fbtn" type="button" data-filter="spectroscopy">Optical Spectroscopy for Nanophotonics (6)</button>
+        <button class="fbtn" type="button" data-filter="spectroscopy">Optical Spectroscopy (6)</button>
+        <button class="fbtn" type="button" data-filter="quantum">Quantum Photonics (7)</button>
       </div>
 
       <div class="grid" id="sim-grid">
@@ -692,6 +693,139 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
           </div>
         </article>
 
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="13_single_photon_interference.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Single-Photon Mach-Zehnder Interferometer">
+              <rect class="box" x="10" y="46" width="24" height="16" rx="2"/><path class="beam" d="M34 54 H66"/>
+              <rect class="bs" x="60" y="46" width="12" height="16"/><path class="a1" d="M66 46 V22 H152 V54"/><path class="a2" d="M66 62 V86 H152 V54"/>
+              <rect class="bs" x="146" y="46" width="12" height="16"/><path class="beam" d="M158 54 H192"/><circle class="det" cx="198" cy="54" r="6"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">13 · Photons (1/7)</span><span class="cat-badge">RP Quantum Optics</span></div>
+            <h3><a href="13_single_photon_interference.html">Single-Photon Interference</a></h3>
+            <p>Wave–particle duality in a Mach–Zehnder interferometer: Fock |1⟩ click-by-click fringe buildup, piezo phase delay, and which-way blocker erasure.</p>
+            <div class="tags"><span class="m">Fock |1⟩ State</span><span>Self-Superposition</span><span>Which-Way Drop</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="13_single_photon_interference.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="14_hbt_antibunching.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Hanbury Brown-Twiss Intensity Interferometer">
+              <rect class="box" x="12" y="44" width="24" height="16" rx="2"/><path class="beam" d="M36 52 H108"/>
+              <rect class="bs" x="102" y="44" width="14" height="16"/><path class="a1" d="M116 52 H178"/><path class="a2" d="M109 60 V90"/>
+              <circle class="det" cx="186" cy="52" r="6"/><circle class="det" cx="109" cy="96" r="6"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">14 · Photon Stats (2/7)</span><span class="cat-badge">RP Single-Photon</span></div>
+            <h3><a href="14_hbt_antibunching.html">HBT Antibunching g²(0)</a></h3>
+            <p>Hanbury Brown–Twiss intensity correlation comparing sub-Poissonian quantum dots (g²(0) → 0), coherent lasers (1.0), and thermal light (2.0).</p>
+            <div class="tags"><span class="m">g²(0) &lt; 0.5</span><span>Poisson Laser</span><span>N Emitters</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="14_hbt_antibunching.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="15_squeezed_light_quantum_noise.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="OPA Squeezer and Balanced Homodyne">
+              <rect class="box" x="10" y="24" width="22" height="14" rx="2"/><path class="a1" d="M32 31 H114"/>
+              <rect class="gl" x="56" y="22" width="18" height="18" rx="2"/><rect class="box" x="10" y="72" width="22" height="14" rx="2"/><path class="cy" d="M32 79 H114 V31"/>
+              <rect class="bs" x="108" y="25" width="12" height="12"/><ellipse cx="170" cy="56" rx="24" ry="8" fill="rgba(62,230,168,.2)" stroke="#3ee6a8" stroke-width="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">15 · Quantum Noise (3/7)</span><span class="cat-badge">RP Squeezed States</span></div>
+            <h3><a href="15_squeezed_light_quantum_noise.html">Squeezed Light &amp; Quantum Noise</a></h3>
+            <p>OPA χ⁽²⁾ quadrature squeezing below the shot-noise limit measured by balanced homodyne detection, Wigner ellipse, and optical loss degradation.</p>
+            <div class="tags"><span class="m">Sub-SNL (dB)</span><span>Homodyne</span><span>Wigner Ellipse</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="15_squeezed_light_quantum_noise.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="16_spdc_entangled_photons.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="SPDC BBO Parametric Down-Conversion">
+              <rect class="box" x="10" y="46" width="24" height="16" rx="2"/><path class="a1" d="M34 54 H84"/>
+              <rect class="gl" x="84" y="42" width="18" height="24" rx="2"/><path class="cy" d="M102 54 L182 28"/><path class="a2" d="M102 54 L182 80"/>
+              <circle cx="144" cy="40" r="14" fill="none" stroke="#59d6ff"/><circle cx="144" cy="68" r="14" fill="none" stroke="#ff4fd8"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">16 · Pair Sources (4/7)</span><span class="cat-badge">RP Parametric Fluor.</span></div>
+            <h3><a href="16_spdc_entangled_photons.html">SPDC Entangled Photon Pairs</a></h3>
+            <p>405 nm UV pumping inside β-BBO crystals: energy &amp; momentum phase matching, Type-I vs Type-II crossed H/V cones, and Bell concurrence.</p>
+            <div class="tags"><span class="m">β-BBO χ⁽²⁾</span><span>Type-II Cones</span><span>|Φ⁺⟩ Heralding</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="16_spdc_entangled_photons.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="17_hong_ou_mandel_interference.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Hong-Ou-Mandel Two-Photon Coalescence">
+              <path class="cy" d="M22 30 H100 L108 54"/><path class="a1" d="M22 78 H100 L108 54"/>
+              <rect class="bs" x="100" y="46" width="16" height="16"/><path class="a2" d="M116 54 H182"/>
+              <path d="M148 94 C162 94 166 72 176 94 C186 72 190 94 204 94" fill="none" stroke="#59d6ff" stroke-width="2"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">17 · 2-Photon (5/7)</span><span class="cat-badge">RP Quantum Info</span></div>
+            <h3><a href="17_hong_ou_mandel_interference.html">Hong–Ou–Mandel Interference</a></h3>
+            <p>Two-photon bosonic coalescence at a 50:50 beam splitter: destructive cancellation of |1,1⟩ coincidences, femtosecond HOM dip, and polarization shift.</p>
+            <div class="tags"><span class="m">HOM Dip Δτ</span><span>|2,0⟩+|0,2⟩</span><span>Pol Erasure</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="17_hong_ou_mandel_interference.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="18_bell_inequality_chsh.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="Bell Inequality CHSH Polarizer Analyzers">
+              <rect class="gl" x="100" y="44" width="20" height="22" rx="2"/><path class="cy" d="M100 55 H46"/><path class="a1" d="M120 55 H174"/>
+              <rect class="bs" x="34" y="46" width="14" height="18"/><rect class="bs" x="172" y="46" width="14" height="18"/>
+              <circle class="det" cx="18" cy="55" r="5"/><circle class="det" cx="202" cy="55" r="5"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">18 · Nonlocality (6/7)</span><span class="cat-badge">RP Entanglement</span></div>
+            <h3><a href="18_bell_inequality_chsh.html">Bell's Inequality CHSH Test</a></h3>
+            <p>Polarization-entangled analyzers for Alice &amp; Bob: quantum cosine correlation beating the S ≤ 2 local hidden-variable bound up to 2√2 = 2.828.</p>
+            <div class="tags"><span class="m">S = 2.828</span><span>No-Signaling</span><span>V &gt; 0.707</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="18_bell_inequality_chsh.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="quantum">
+          <a class="fig-link" href="19_bb84_quantum_key_distribution.html">
+            <div class="fig"><svg viewBox="0 0 220 110" role="img" aria-label="BB84 Quantum Key Distribution Link">
+              <rect class="box" x="12" y="44" width="24" height="16" rx="2"/><path class="beam" d="M36 52 H174"/>
+              <rect x="94" y="38" width="24" height="28" rx="3" fill="rgba(255,47,95,.2)" stroke="#ff2f5f" stroke-width="1.8"/>
+              <rect class="bs" x="166" y="44" width="14" height="16"/><circle class="det" cx="200" cy="52" r="6"/><circle class="det" cx="173" cy="84" r="6"/>
+            </svg></div>
+          </a>
+          <div class="body">
+            <div class="card-top"><span class="num">19 · Crypto (7/7)</span><span class="cat-badge">RP Cryptography</span></div>
+            <h3><a href="19_bb84_quantum_key_distribution.html">BB84 Quantum Key Distribution</a></h3>
+            <p>Single-photon encryption in + / × bases, sifted keys, no-cloning eavesdropper detection via the 25% QBER jump, and 11% Shor–Preskill bound.</p>
+            <div class="tags"><span class="m">QBER 25% Alert</span><span>Basis Sifting</span><span>r_key &gt; 0</span></div>
+            <div class="card-actions">
+              <a class="btn primary" href="19_bb84_quantum_key_distribution.html">Open 3D Simulator →</a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -848,6 +982,24 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
           </div>
         </div>
       </div>
+
+      <div class="playlist-banner" id="quantum-series" style="margin-top:24px;">
+        <div>
+          <h3>Quantum Photonics — 7-Part 4K Series (Modules 13–19 · RP Photonics Taxonomy)</h3>
+          <p>Core quantum photonics from single-photon interference and HBT g²(0) antibunching to squeezed noise, SPDC entanglement, Hong–Ou–Mandel bunching, Bell's CHSH test, and BB84 QKD.</p>
+        </div>
+        <a class="btn yt" href="https://www.youtube.com/@Photonization/playlists" target="_blank" rel="noopener">Channel Playlists ↗</a>
+      </div>
+
+      <div class="vid-grid" id="quantum-vid-grid">
+        <div class="vid-card"><div class="vid-ep"><span>Episode 1/7 · Photons</span><span class="dur">6:01</span></div><h3>How Single-Photon Interference Works | 3D Simulation</h3><div class="vid-links"><a href="13_single_photon_interference.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 2/7 · Statistics</span><span class="dur">6:01</span></div><h3>How HBT Antibunching g2(0) Works | 3D Simulation</h3><div class="vid-links"><a href="14_hbt_antibunching.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 3/7 · Quantum Noise</span><span class="dur">6:01</span></div><h3>How Squeezed Light &amp; Quantum Noise Work | 3D Sim</h3><div class="vid-links"><a href="15_squeezed_light_quantum_noise.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 4/7 · Pair Source</span><span class="dur">6:01</span></div><h3>How SPDC Entangled Photons Work | 3D Simulation</h3><div class="vid-links"><a href="16_spdc_entangled_photons.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 5/7 · Two-Photon</span><span class="dur">6:01</span></div><h3>How Hong-Ou-Mandel Interference Works | 3D Sim</h3><div class="vid-links"><a href="17_hong_ou_mandel_interference.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 6/7 · Nonlocality</span><span class="dur">6:01</span></div><h3>How Bell's Inequality CHSH Test Works | 3D Sim</h3><div class="vid-links"><a href="18_bell_inequality_chsh.html">3D Sim →</a></div></div>
+        <div class="vid-card"><div class="vid-ep"><span>Episode 7/7 · Cryptography</span><span class="dur">6:01</span></div><h3>How BB84 Quantum Key Distribution Works | 3D Sim</h3><div class="vid-links"><a href="19_bb84_quantum_key_distribution.html">3D Sim →</a></div></div>
+      </div>
     </section>
 
     <section id="physics" class="sec">
@@ -890,6 +1042,14 @@ svg .txt{fill:#8a9bb4;font:9px Inter,Segoe UI,sans-serif}
         <div class="phys-card">
           <h4>Sheik–Bahae Z-Scan &amp; Thermal Flip</h4>
           <p>Dividing CA/OA isolates closed-aperture refraction Δ<i>T</i><sub>pv</sub> ≈ 0.406(1−<i>S</i>)<sup>0.25</sup>|ΔΦ₀| from TPA/SA while resolving kHz electronic Kerr vs MHz thermal lensing.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Quantum Statistics &amp; Squeezing</h4>
+          <p>HBT g²(0) = 1 − ρ²/N separates true single emitters (&lt; 0.5) from coherent (1) &amp; thermal (2); OPA squeezing lowers variance below 0 dB SNL under loss η.</p>
+        </div>
+        <div class="phys-card">
+          <h4>Entanglement, HOM &amp; BB84 QKD</h4>
+          <p>Type-II β-BBO feeds HOM two-photon bunching and Bell CHSH S = 2√2 &gt; 2; non-orthogonal basis disturbance exposes full BB84 intercept-resend at 25% QBER.</p>
         </div>
       </div>
     </section>
